@@ -6,7 +6,10 @@ param([string]$Remoto = "https://github.com/auditorgestao-dev/painel-de-atendime
 $ErrorActionPreference = "Stop"
 $base = Join-Path $env:LOCALAPPDATA "EntregaJa"; $pub = Join-Path $base "publicacao"; $log = Join-Path $base "atualizacao.log"
 New-Item -ItemType Directory -Force $pub | Out-Null
-function Log($m) { $l = "{0:yyyy-MM-dd HH:mm:ss} {1}" -f (Get-Date), $m; Add-Content -Path $log -Value $l -Encoding UTF8; Write-Host $l }
+function Log($m) {
+  $l = "{0:yyyy-MM-dd HH:mm:ss} {1}" -f (Get-Date), $m; Write-Host $l
+  for ($i = 0; $i -lt 5; $i++) { try { [IO.File]::AppendAllText($log, $l + "`r`n", [Text.Encoding]::UTF8); break } catch { Start-Sleep -Milliseconds 300 } }
+}
 
 # evita duas execuções ao mesmo tempo
 $mtx = New-Object Threading.Mutex($false, "Global\EntregaJaPainel")
@@ -31,4 +34,4 @@ try {
 } catch { Log ("ERRO: " + $_.Exception.Message); exit 1 }
 finally { $mtx.ReleaseMutex() }
 # mantém o log com as últimas 2000 linhas
-$linhas = Get-Content $log -Encoding UTF8; if ($linhas.Count -gt 2000) { $linhas | Select-Object -Last 2000 | Set-Content $log -Encoding UTF8 }
+try { $linhas = [IO.File]::ReadAllLines($log); if ($linhas.Count -gt 2000) { [IO.File]::WriteAllLines($log, ($linhas | Select-Object -Last 2000)) } } catch { }
