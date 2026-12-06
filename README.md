@@ -27,8 +27,10 @@ O cabeçalho do painel mostra a data de cada fonte. Log: `%LOCALAPPDATA%\Entrega
 2. No PowerShell deste computador (a chave fica criptografada para o seu usuário do Windows):
 
 ```powershell
-New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\EntregaJa" | Out-Null; Read-Host "Cole a chave cok_ do ConnectOmni" -AsSecureString | ConvertFrom-SecureString | Set-Content "$env:LOCALAPPDATA\EntregaJa\connectomni.key"
+powershell -ExecutionPolicy Bypass -File scripts\configurar_chave.ps1
 ```
+
+A placa do motorista é extraída do nome do contato (`cliente_nome`); o cache local guarda só a placa.
 
 ## Pendências
 

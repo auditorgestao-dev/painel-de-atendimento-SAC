@@ -1,4 +1,4 @@
-# Coleta os tickets do ConnectOmni pela API de relatórios (GET /api/reports/atendimento) e grava
+﻿# Coleta os tickets do ConnectOmni pela API de relatórios (GET /api/reports/atendimento) e grava
 # um arquivo texto Unicode (tabulação) no mesmo layout do relatório xlsx, para o Etl.cs.
 # Guarda um cache local incremental SEM dados pessoais (só placa extraída do contato, sem nome nem telefone).
 # A chave de API (cok_...) fica criptografada para o usuário do Windows (DPAPI) em %LOCALAPPDATA%\EntregaJa\connectomni.key.
@@ -38,7 +38,8 @@ while ($janela -le $hoje) {
       catch { $code = $_.Exception.Response.StatusCode.value__; if ($code -eq 429 -and $tent -lt 5) { $tent++; Start-Sleep -Seconds 15 } else { throw } }
     }
     foreach ($t in $r.data) {
-      $contato = if ($t.PSObject.Properties["cliente"]) { $t.cliente } elseif ($t.PSObject.Properties["contato_nome"]) { $t.contato_nome } else { "" }
+      # a placa vem no nome do contato (cliente_nome); só a placa extraída é guardada
+      $contato = if ($t.PSObject.Properties["cliente_nome"]) { $t.cliente_nome } elseif ($t.PSObject.Properties["cliente"]) { $t.cliente } else { "" }
       $cache[[string]$t.id] = [pscustomobject]@{ id = $t.id; ini = $t.iniciado_em; dep = $t.departamento; sid = $t.status_id; st = $t.status
         hum = [bool]$t.humano; dur = $t.duracao_total_segundos; placa = (PlacaTexto ([string]$contato)) }
     }

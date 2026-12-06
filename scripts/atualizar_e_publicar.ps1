@@ -1,4 +1,4 @@
-# Executado pelo Agendador de Tarefas a cada 10 minutos.
+﻿# Executado pelo Agendador de Tarefas a cada 10 minutos.
 # 1) gera os dados agregados; 2) publica data/painel.json no branch "dados" do GitHub,
 # sempre como um único commit (o branch é sobrescrito), para não acumular histórico de dados.
 # O painel (index.html no GitHub Pages) lê esse arquivo e recarrega a cada 10 minutos.
