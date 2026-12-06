@@ -19,6 +19,7 @@ public class EtlPainel
 
     public Dictionary<string, double> Par = new Dictionary<string, double>();
     public List<string> Log = new List<string>();
+    public string FontesJson = "[]";   // [{nome, origem, atualizadoEm}] montado pelo script
     DateTime agora, hoje;
 
     class Bot { public string Cli, St, Cat, Uo, Motivo, Causa, Tags; public DateTime? Dts, Prazo; public double Vnf, Vfr; public int Qtd; public bool Acar; }
@@ -232,7 +233,7 @@ public class EtlPainel
             .Select(v => "[" + string.Join(",", v.Select(x => x is int ? ((int)x).ToString(INV) : J((string)x))) + "]");
         double cu; string cuJ = Par.TryGetValue("CustoUnitReentrega", out cu) ? Nj(cu) : "null";
         var sb = new StringBuilder("{");
-        sb.Append("\"geradoEm\":" + J(agora.ToString("yyyy-MM-ddTHH:mm:ss")) + ",\"dataRef\":" + J(hoje.ToString("yyyy-MM-dd")));
+        sb.Append("\"geradoEm\":" + J(agora.ToString("yyyy-MM-ddTHH:mm:ss")) + ",\"dataRef\":" + J(hoje.ToString("yyyy-MM-dd")) + ",\"fontes\":" + FontesJson);
         sb.Append(",\"parametros\":{\"metaSLA\":" + Nj(P("MetaSLA", 0.95)) + ",\"faixaAlertaSLA\":" + Nj(P("FaixaAlertaSLA", 0.03)) + ",\"minEntregasPlaca\":" + Nj(P("MinEntregasPlaca", 30))
             + ",\"minEntregasBairro\":" + Nj(P("MinEntregasCEP", 20)) + ",\"limiteDiasParado\":" + Nj(limParado) + ",\"limiteTratativaMin\":" + Nj(limTrat) + ",\"custoUnitReentrega\":" + cuJ + "}");
         sb.Append(",\"slaM\":" + Rows(slaM) + ",\"slaD\":" + Rows(slaD) + ",\"cidM\":" + Rows(cidM) + ",\"plaM\":" + Rows(plaM) + ",\"plaBai\":" + Rows(plaBai));

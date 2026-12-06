@@ -75,11 +75,15 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 // ---------- dados ----------
 async function load() {
   try {
-    const r = await fetch("data/painel.json?t=" + Date.now(), {cache:"no-store"});
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const url = local ? "data/painel.json" : "https://raw.githubusercontent.com/auditorgestao-dev/painel-de-atendimento-SAC/dados/data/painel.json";
+    const r = await fetch(url + "?t=" + Date.now(), {cache:"no-store"});
     if (!r.ok) throw new Error("HTTP " + r.status);
     D = await r.json();
     const g = new Date(D.geradoEm);
-    document.getElementById("upd").textContent = "Dados atualizados em " + g.toLocaleString("pt-BR") + " · a página recarrega a cada 10 min";
+    const fmtD = s => new Date(s).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+    const fontes = (D.fontes || []).map(f => `${f.nome}: ${fmtD(f.atualizadoEm)}${f.origem === "API" ? "" : " (export.)"}`).join(" · ");
+    document.getElementById("upd").innerHTML = "Processado em " + g.toLocaleString("pt-BR") + " · recarrega a cada 10 min<br><span style='opacity:.8'>Fontes — " + esc(fontes) + "</span>";
     initFilters(); render();
   } catch (e) {
     const el = document.getElementById("erro"); el.style.display = "block"; el.textContent = "Não foi possível carregar os dados (" + e.message + ").";
