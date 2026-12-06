@@ -1,17 +1,288 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Painel de Atendimento SAC</title>
-  <style>
-    body { margin: 0; font-family: Arial, sans-serif; }
-    h1 { padding: 12px 20px; font-size: 20px; margin: 0; }
-    iframe { width: 100%; height: 88vh; border: 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>entregajá · Painel de Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --navy:#0D285B; --gold:#EFB70E; --bg:#F3F5F7; --line:#DDE3EC; --muted:#5B6B82; --green:#27AE60; --orange:#F2994A; --red:#EB5757; --gray:#9AA5B1; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Montserrat, "Segoe UI", sans-serif; background:var(--bg); color:var(--navy); }
+  header { background:var(--navy); color:#fff; padding:14px 24px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; border-bottom:4px solid var(--gold); }
+  header .brand { font-weight:700; font-size:20px; letter-spacing:.5px; }
+  header .brand span { color:var(--gold); }
+  header .upd { margin-left:auto; font-size:12px; opacity:.85; }
+  nav { display:flex; gap:4px; padding:0 24px; background:#fff; border-bottom:1px solid var(--line); overflow-x:auto; }
+  nav button { border:0; background:none; padding:14px 16px; font:600 13px Montserrat, sans-serif; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
+  nav button.on { color:var(--navy); border-bottom-color:var(--gold); }
+  .filters { display:flex; gap:12px; padding:14px 24px; flex-wrap:wrap; align-items:end; }
+  .filters label { font-size:11px; font-weight:600; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  .filters select { font:500 13px Montserrat, sans-serif; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--navy); min-width:170px; }
+  main { padding:0 24px 32px; }
+  .page { display:none; } .page.on { display:block; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:12px; }
+  .card { background:#fff; border:1px solid var(--line); border-top:4px solid var(--gold); border-radius:10px; padding:12px 14px; }
+  .card .v { font-size:22px; font-weight:700; } .card .l { font-size:11px; color:var(--muted); margin-top:4px; font-weight:500; }
+  .grid { display:grid; gap:12px; margin-bottom:12px; }
+  .g2 { grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); } .g3 { grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); }
+  .box { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; min-width:0; }
+  .box h3 { margin:0 0 10px; font-size:13px; font-weight:700; }
+  .box .sub { font-size:11px; color:var(--muted); margin:-6px 0 10px; }
+  .chart { position:relative; height:280px; }
+  .tbl { max-height:360px; overflow:auto; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th { position:sticky; top:0; background:var(--navy); color:#fff; text-align:left; padding:7px 8px; font-weight:600; }
+  td { padding:6px 8px; border-bottom:1px solid #EEF1F5; } td.n, th.n { text-align:right; }
+  tr:hover td { background:#FAFBFC; }
+  .fin { list-style:none; margin:0; padding:0; } .fin li { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #EEF1F5; font-size:13px; }
+  .fin li b { font-weight:700; } .fin li.tot { border-top:2px solid var(--navy); font-weight:700; } .fin li.apart { color:var(--muted); font-style:italic; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+  .note { background:#FFF6D6; border:1px solid #F1E2A8; border-radius:8px; padding:10px 12px; font-size:11px; line-height:1.5; margin-top:8px; }
+  .empty { color:var(--muted); font-size:12px; padding:20px; text-align:center; }
+  #erro { display:none; margin:24px; padding:16px; background:#fdecec; border:1px solid var(--red); border-radius:8px; }
+</style>
 </head>
 <body>
-  <h1>Painel de Atendimento SAC</h1>
-  <i<iframe title="atendimento" width="1140" height="541.25" src=https://app.powerbi.com/reportEmbed?reportId=fb0ababe-79e8-4f2f-9af9-64cc505b5644&autoAuth=true&ctid=1b1d2737-0e84-4207-b1e8-d8f218b715f3&actionBarEnabled=true&reportCopilotInEmbed=true></iframe>
+<header>
+  <div class="brand">entrega<span>já</span> · Painel de Gestão</div>
+  <div class="upd" id="upd">Carregando…</div>
+</header>
+<nav id="nav"></nav>
+<div class="filters">
+  <label>Cliente<select id="fCli"></select></label>
+  <label>Mês inicial<select id="fDe"></select></label>
+  <label>Mês final<select id="fAte"></select></label>
+</div>
+<div id="erro"></div>
+<main id="main"></main>
+
+<script>
+const PAGES = [["ceo","Painel CEO"],["sla","SLA"],["mot","Motoristas (placa)"],["par","Pedidos parados"],["ret","Retornos e extravios"],["tor","Torre de controle"]];
+const C = { navy:"#0D285B", gold:"#EFB70E", green:"#27AE60", orange:"#F2994A", red:"#EB5757", gray:"#9AA5B1", blue:"#5B78B0" };
+const FAROL = { 1:["No prazo",C.green], 2:["Atraso de 1 dia",C.gold], 3:["Atraso de 2 dias ou mais",C.orange], 4:["Acima do prazo do cliente final",C.red], 5:["Sem previsão",C.gray] };
+let D = null, charts = {}, page = "ceo";
+const fmtN = v => (v ?? 0).toLocaleString("pt-BR", {maximumFractionDigits:0});
+const fmtP = v => v == null || isNaN(v) ? "—" : (v*100).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}) + "%";
+const fmtR = v => v == null ? "—" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const fmtM = m => { const [y,mm] = m.split("-"); return ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][+mm-1] + "/" + y.slice(2); };
+const div = (a,b) => b ? a/b : null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ---------- dados ----------
+async function load() {
+  try {
+    const r = await fetch("data/painel.json?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    D = await r.json();
+    const g = new Date(D.geradoEm);
+    document.getElementById("upd").textContent = "Dados atualizados em " + g.toLocaleString("pt-BR") + " · a página recarrega a cada 10 min";
+    initFilters(); render();
+  } catch (e) {
+    const el = document.getElementById("erro"); el.style.display = "block"; el.textContent = "Não foi possível carregar os dados (" + e.message + ").";
+  }
+}
+function initFilters() {
+  const cli = new Set(), mes = new Set();
+  for (const k of ["slaM","botM","finE"]) for (const r of D[k]) { cli.add(r[1]); mes.add(r[0]); }
+  const fCli = document.getElementById("fCli"), fDe = document.getElementById("fDe"), fAte = document.getElementById("fAte");
+  const keep = [fCli.value, fDe.value, fAte.value];
+  fCli.innerHTML = '<option value="">Todos os clientes</option>' + [...cli].sort().map(c => `<option>${esc(c)}</option>`).join("");
+  const ms = [...mes].filter(m => /^\d{4}-\d{2}$/.test(m)).sort();
+  const opts = ms.map(m => `<option value="${m}">${fmtM(m)}</option>`).join("");
+  fDe.innerHTML = opts; fAte.innerHTML = opts;
+  const cur = D.dataRef.slice(0,7), lastIdx = Math.max(0, ms.filter(m => m <= cur).length - 1);
+  fCli.value = keep[0] || ""; fDe.value = keep[1] || ms[Math.max(0, lastIdx - 5)]; fAte.value = keep[2] || ms[lastIdx];
+}
+const F = () => ({ cli: document.getElementById("fCli").value, de: document.getElementById("fDe").value, ate: document.getElementById("fAte").value });
+function rows(key, opt = {}) {
+  const f = F();
+  return D[key].filter(r => (!f.cli || r[1] === f.cli) && (opt.noPeriod || (r[0] >= f.de && r[0] <= f.ate)));
+}
+function rowsAt(key) { const f = F(); return D[key].filter(r => r[0] >= f.de && r[0] <= f.ate); }
+function sum(rs, i) { let s = 0; for (const r of rs) s += +r[i] || 0; return s; }
+function group(rs, keyFn, idxs) { const m = new Map(); for (const r of rs) { const k = keyFn(r); let a = m.get(k); if (!a) { a = idxs.map(() => 0); m.set(k, a); } idxs.forEach((i, j) => a[j] += +r[i] || 0); } return m; }
+
+// ---------- indicadores ----------
+function K() {
+  const sla = rows("slaM"), bot = rows("botM"), fin = rows("finE");
+  const abertos = D.abertos.filter(r => { const f = F(); return (!f.cli || r[1] === f.cli) && (r[0] === "sem previsao" || r[0] <= f.ate); });
+  const cat = c => bot.filter(r => r[2] === c);
+  const k = {
+    eleg: sum(sla,3), prazo: sum(sla,4), atras: sum(sla,5), hAtr: sum(sla,6),
+    abertos, emAberto: sum(abertos,6), parados: sum(abertos.filter(r => r[3] === "1"), 6),
+    vencidos: sum(abertos.filter(r => +r[2].split("|")[0] >= 2 && +r[2].split("|")[0] <= 4), 6),
+    retAberto: sum(cat("Retorno em aberto"),6), retAbertoNF: sum(cat("Retorno em aberto"),7), devol: sum(cat("Devolvido"),6),
+    extrav: sum(cat("Extravio"),6), extravNF: sum(cat("Extravio"),7), avariaNF: sum(cat("Avaria"),7), avarias: sum(cat("Avaria"),6),
+    sinistros: sum(cat("Sinistro"),6), sinistroNF: sum(cat("Sinistro"),7), reent: sum(bot,9), comRet: sum(bot,10), pedBot: sum(bot,6),
+    acar: sum(bot.filter(r => r[5]),6), receitaFrete: sum(bot,8), valorNF: sum(fin,3),
+  };
+  const cu = D.parametros.custoUnitReentrega; k.reentCusto = cu == null ? null : k.reent * cu;
+  k.sla = div(k.prazo, k.eleg); k.perdas = k.extravNF + k.avariaNF + (k.reentCusto || 0);
+  return k;
+}
+const meta = () => D.parametros.metaSLA;
+const corSLA = s => s == null ? C.gray : s >= meta() ? C.green : s >= meta() - D.parametros.faixaAlertaSLA ? C.gold : C.red;
+
+// ---------- componentes ----------
+const card = (v, l) => `<div class="card"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+const box = (id, t, sub = "", cls = "chart") => `<div class="box"><h3>${t}</h3>${sub ? `<div class="sub">${sub}</div>` : ""}<div class="${cls}" id="${id}"></div></div>`;
+function table(id, head, body, numCols = []) {
+  const el = document.getElementById(id);
+  if (!body.length) { el.innerHTML = '<div class="empty">Sem dados no filtro selecionado.</div>'; return; }
+  el.innerHTML = `<table><thead><tr>${head.map((h, i) => `<th class="${numCols.includes(i) ? "n" : ""}">${h}</th>`).join("")}</tr></thead><tbody>` +
+    body.map(r => `<tr>${r.map((c, i) => `<td class="${numCols.includes(i) ? "n" : ""}">${c}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+}
+function chart(id, cfg) {
+  const host = document.getElementById(id); host.innerHTML = "<canvas></canvas>";
+  cfg.options = Object.assign({ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:"top", labels:{ font:{family:"Montserrat", size:11}, color:C.navy } } },
+    scales: cfg.type === "doughnut" ? undefined : { x:{ ticks:{ color:C.navy, font:{family:"Montserrat", size:10} }, grid:{ display:false } }, y:{ ticks:{ color:C.navy, font:{family:"Montserrat", size:10} }, grid:{ color:"#EEF1F5" } } } }, cfg.options || {});
+  charts[id] = new Chart(host.firstChild, cfg);
+}
+const pctAxis = { ticks:{ callback: v => (v*100).toFixed(0) + "%", color:C.navy }, grid:{ color:"#EEF1F5" } };
+
+// ---------- páginas ----------
+function pgCEO() {
+  const k = K(), f = F();
+  const months = [...group(rows("slaM"), r => r[0], [3,4]).entries()].sort();
+  const porCli = [...group(rows("slaM"), r => r[1], [3,4]).entries()].map(([c,a]) => [c, div(a[1],a[0]), a[0]]).filter(x => x[2] > 0).sort((a,b) => a[1]-b[1]);
+  const far = group(k.abertos, r => r[2].split("|")[0], [6]);
+  const html = `
+  <div class="cards">${card(fmtP(k.sla),"SLA (entregas no prazo)")}${card(fmtN(k.eleg),"Entregas elegíveis")}${card(fmtN(k.atras),"Entregues com atraso")}${card(fmtN(k.emAberto),"Pedidos em aberto")}${card(fmtN(k.parados),"Pedidos parados")}${card(fmtN(k.retAberto),"Retornos em aberto")}${card(fmtN(k.extrav),"Extravios")}</div>
+  <div class="grid g2">${box("cSlaMes","Evolução mensal do SLA x meta")}${box("cSlaCli","SLA por cliente","verde = na meta · amarelo = alerta · vermelho = abaixo")}</div>
+  <div class="grid g2">${box("cFarol","Farol de atraso dos pedidos em aberto","1 dia · 2 dias ou mais · acima do prazo do cliente final")}
+    <div class="box"><h3>Visão financeira consolidada</h3><div class="sub">Sinistro à parte, fora do total de perdas</div><ul class="fin" id="finCons"></ul></div></div>
+  <div class="grid">${box("tFinCli","Visão financeira por cliente","Use os filtros Cliente e Mês no topo. Sinistro à parte.","tbl")}</div>
+  <div class="note">SLA = entregas no prazo ÷ entregas elegíveis (1º CT-e de cada NF, mês da previsão). Farol: amarelo/laranja = dias após a previsão do ESL; vermelho = passou do Prazo Cliente do portal Boticário (só existe para clientes Boticário). Financeiro: perdas e exposição pelo valor da NF; receita de frete disponível só para Boticário (campo "Valor do frete" do portal) — GIMBA, KALUNGA e demais dependem do relatório "Margem de Contribuição" do ESL. Custo de reentrega exige o custo unitário em Parametros.csv. Metas e limites são provisórios até validação do Enzo.</div>`;
+  document.getElementById("pg-ceo").innerHTML = html;
+  chart("cSlaMes", { type:"line", data:{ labels: months.map(m => fmtM(m[0])), datasets:[
+    { label:"SLA", data: months.map(m => div(m[1][1], m[1][0])), borderColor:C.navy, backgroundColor:C.navy, tension:.25, borderWidth:3 },
+    { label:"Meta", data: months.map(() => meta()), borderColor:C.gold, borderDash:[6,4], pointRadius:0, borderWidth:2 }] }, options:{ scales:{ y: pctAxis } } });
+  chart("cSlaCli", { type:"bar", data:{ labels: porCli.map(x => x[0]), datasets:[{ label:"SLA", data: porCli.map(x => x[1]), backgroundColor: porCli.map(x => corSLA(x[1])) }] },
+    options:{ indexAxis:"y", plugins:{ legend:{ display:false } }, scales:{ x: pctAxis } } });
+  const fk = [1,2,3,4,5].filter(i => far.get(String(i)));
+  chart("cFarol", { type:"doughnut", data:{ labels: fk.map(i => FAROL[i][0]), datasets:[{ data: fk.map(i => far.get(String(i))[0]), backgroundColor: fk.map(i => FAROL[i][1]) }] }, options:{ plugins:{ legend:{ position:"right" } } } });
+  document.getElementById("finCons").innerHTML = `
+    <li><span>Valor de NF transportado</span><b>${fmtR(k.valorNF)}</b></li>
+    <li><span>Receita de frete (Boticário)</span><b>${fmtR(k.receitaFrete)}</b></li>
+    <li><span>Extravios (NF)</span><b>${fmtR(k.extravNF)}</b></li>
+    <li><span>Avarias (NF)</span><b>${fmtR(k.avariaNF)}</b></li>
+    <li><span>Reentregas (${fmtN(k.reent)} × custo unitário)</span><b>${k.reentCusto == null ? "custo unitário não informado" : fmtR(k.reentCusto)}</b></li>
+    <li class="tot"><span>Perdas operacionais</span><b>${fmtR(k.perdas)} · ${fmtP(div(k.perdas, k.valorNF))} da NF</b></li>
+    <li><span>Exposição em retornos abertos (NF)</span><b>${fmtR(k.retAbertoNF)}</b></li>
+    <li class="apart"><span>Sinistros — à parte (${fmtN(k.sinistros)})</span><b>${fmtR(k.sinistroNF)}</b></li>`;
+  // financeiro por cliente
+  const cu = D.parametros.custoUnitReentrega, m = new Map();
+  const g = c => { if (!m.has(c)) m.set(c, { nf:0, fr:0, ex:0, av:0, re:0, ra:0, si:0 }); return m.get(c); };
+  for (const r of rows("finE")) g(r[1]).nf += +r[3];
+  for (const r of rows("botM")) { const o = g(r[1]); o.fr += +r[8]; o.re += +r[9]; if (r[2]==="Extravio") o.ex += +r[7]; if (r[2]==="Avaria") o.av += +r[7]; if (r[2]==="Retorno em aberto") o.ra += +r[7]; if (r[2]==="Sinistro") o.si += +r[7]; }
+  const body = [...m.entries()].map(([c,o]) => { const rc = cu == null ? 0 : o.re * cu, p = o.ex + o.av + rc; return [c, o, rc, p]; }).sort((a,b) => b[3]-a[3] || b[1].nf-a[1].nf)
+    .map(([c,o,rc,p]) => [esc(c), fmtR(o.nf), o.fr ? fmtR(o.fr) : "—", fmtR(o.ex), fmtR(o.av), cu == null ? "—" : fmtR(rc), "<b>"+fmtR(p)+"</b>", fmtP(div(p,o.nf)), fmtR(o.ra), fmtR(o.si)]);
+  table("tFinCli", ["Cliente","NF transportada","Receita de frete","Extravios","Avarias","Reentregas","Perdas operacionais","% sobre NF","Exposição retorno aberto","Sinistros (à parte)"], body, [1,2,3,4,5,6,7,8,9]);
+}
+
+function pgSLA() {
+  const k = K(), f = F(), minB = D.parametros.minEntregasBairro, minP = D.parametros.minEntregasPlaca;
+  const days = [...group(D.slaD.filter(r => (!f.cli || r[1] === f.cli) && r[0].slice(0,7) >= f.de && r[0].slice(0,7) <= f.ate), r => r[0], [2,3]).entries()].sort();
+  document.getElementById("pg-sla").innerHTML = `
+  <div class="cards">${card(fmtP(k.sla),"SLA")}${card(fmtN(k.eleg),"Entregas elegíveis")}${card(fmtN(k.prazo),"Dentro do prazo")}${card(fmtN(k.atras),"Após a previsão")}${card(fmtP(div(k.atras,k.eleg)),"Taxa de atraso")}${card((div(k.hAtr,k.atras) ?? 0).toFixed(1).replace(".",","),"Atraso médio (h)")}${card(fmtN(k.vencidos),"Em aberto com previsão vencida")}</div>
+  <div class="grid g2">${box("cSlaDia","SLA diário (data prevista)")}${box("tSlaCli","Ranking de clientes (menor SLA primeiro)","","tbl")}</div>
+  <div class="grid g3">${box("tCid","SLA por cidade","","tbl")}${box("tPla","SLA por placa",`mínimo de ${minP} entregas`,"tbl")}${box("tBai","Cruzamento bairro × placa",`mínimo de ${minB} entregas no par bairro/placa`,"tbl")}</div>
+  <div class="grid">${box("tVenc","Pedidos sem entrega com previsão vencida (maior atraso primeiro)","Top 300 da base · ignora o filtro de mês","tbl")}</div>
+  <div class="note">Considera só o 1º CT-e de cada Cliente+NF. Placas existem apenas onde o ESL traz o N° Referência (GIMBA e KALUNGA). Bairro conforme o cadastro do ESL ("Sem Bairro" quando vazio).</div>`;
+  chart("cSlaDia", { type:"line", data:{ labels: days.map(d => d[0].slice(8,10)+"/"+d[0].slice(5,7)), datasets:[{ label:"SLA", data: days.map(d => div(d[1][1], d[1][0])), borderColor:C.navy, pointRadius:0, borderWidth:2, tension:.2 },
+    { label:"Meta", data: days.map(() => meta()), borderColor:C.gold, borderDash:[6,4], pointRadius:0 }] }, options:{ scales:{ y: pctAxis } } });
+  const cli = [...group(rows("slaM"), r => r[1], [3,4,5]).entries()].map(([c,a]) => [c,a[0],a[2],div(a[1],a[0])]).sort((a,b) => a[3]-b[3]);
+  table("tSlaCli", ["Cliente","Elegíveis","Atrasadas","SLA","Gap x meta"], cli.map(r => [esc(r[0]), fmtN(r[1]), fmtN(r[2]), `<span class="dot" style="background:${corSLA(r[3])}"></span>${fmtP(r[3])}`, ((r[3]-meta())*100).toFixed(1).replace(".",",")+" p.p."]), [1,2,3,4]);
+  const cid = [...group(rows("cidM"), r => r[2]+" · "+r[3], [4,5]).entries()].sort((a,b) => b[1][1]-a[1][1]).slice(0,200);
+  table("tCid", ["UF · cidade","Elegíveis","Atrasadas","SLA"], cid.map(([c,a]) => [esc(c), fmtN(a[0]), fmtN(a[1]), fmtP(1 - div(a[1],a[0]))]), [1,2,3]);
+  const pla = [...group(rows("plaM"), r => r[2], [3,4]).entries()].filter(([,a]) => a[0] >= minP).map(([p,a]) => [p,a[0],div(a[1],a[0])]).sort((a,b) => a[2]-b[2]);
+  table("tPla", ["Placa","Entregas","SLA","Nível"], pla.map(r => [r[0], fmtN(r[1]), fmtP(r[2]), nivel(r[2])]), [1,2]);
+  const bai = [...group(rows("plaBai"), r => r[3]+"\u001f"+r[2], [4,5]).entries()].filter(([,a]) => a[0] >= minB).map(([k,a]) => [...k.split("\u001f"), a[0], div(a[1],a[0])]).sort((a,b) => b[2]-a[2]).slice(0,300);
+  table("tBai", ["Bairro","Placa","Entregas","SLA"], bai.map(r => [esc(r[0]), r[1], fmtN(r[2]), `<span class="dot" style="background:${corSLA(r[3])}"></span>${fmtP(r[3])}`]), [2,3]);
+  const v = D.vencidos.filter(r => !f.cli || r[0] === f.cli);
+  table("tVenc", ["Cliente","Documento","NF","Cidade","UF","Placa","Previsão","Dias vencido","Situação"], v.map(r => [esc(r[0]), esc(r[1]), esc(r[2]), esc(r[3]), esc(r[4]), esc(r[5]), r[6].split("-").reverse().join("/"), fmtN(r[7]), esc(r[8])]), [7]);
+}
+function nivel(s) { if (s == null) return "—"; return s >= .97 ? "Excelente" : s >= .93 ? "Bom" : s >= .88 ? "Regular" : "Crítico"; }
+
+function pgMot() {
+  const minP = D.parametros.minEntregasPlaca;
+  const pl = [...group(rows("plaM"), r => r[2], [3,4,5]).entries()].map(([p,a]) => ({ p, e:a[0], ok:a[1], at:a[2], s:div(a[1],a[0]) }));
+  const av = pl.filter(x => x.e >= minP), sorted = av.map(x => x.s).sort((a,b) => a-b);
+  const med = sorted.length ? (sorted.length % 2 ? sorted[(sorted.length-1)/2] : (sorted[sorted.length/2-1] + sorted[sorted.length/2]) / 2) : null;
+  const ac = group(rowsAt("atPlaca"), r => r[1], [2]);
+  const niv = { Excelente:0, Bom:0, Regular:0, "Crítico":0 }; av.forEach(x => niv[nivel(x.s)]++);
+  document.getElementById("pg-mot").innerHTML = `
+  <div class="cards">${card(fmtN(av.length),"Placas avaliadas")}${card(fmtN(sum(av.map(x => [x.e]),0)),"Entregas avaliadas")}${card(fmtP(med),"Índice mediano")}${card(fmtN(niv["Crítico"]),"Placas críticas")}${card(fmtN([...ac.values()].reduce((s,a) => s+a[0],0)),"Acionamentos na torre com placa")}</div>
+  <div class="grid g2">${box("cNiv","Distribuição por nível de desempenho")}${box("tCrit","Placas críticas (abaixo do nível Regular)","","tbl")}</div>
+  <div class="grid g2">${box("tBest","Melhores placas","","tbl")}${box("tAc","Placas com mais acionamentos na torre","","tbl")}</div>
+  <div class="note">Motoristas identificados apenas pela placa (sem nome). Índice = % de entregas no prazo da placa, com mínimo de ${minP} entregas no período. Níveis provisórios: Excelente ≥ 97%, Bom ≥ 93%, Regular ≥ 88%. Acionamentos = tickets da torre com placa escrita no contato.</div>`;
+  chart("cNiv", { type:"bar", data:{ labels:Object.keys(niv), datasets:[{ label:"Placas", data:Object.values(niv), backgroundColor:[C.green,C.blue,C.gold,C.red] }] }, options:{ plugins:{ legend:{ display:false } } } });
+  const line = x => [x.p, fmtN(x.e), fmtN(x.at), fmtP(x.s), fmtN(ac.get(x.p)?.[0] || 0)];
+  table("tCrit", ["Placa","Entregas","Atrasadas","Índice","Acionamentos"], av.filter(x => nivel(x.s) === "Crítico").sort((a,b) => a.s-b.s).map(line), [1,2,3,4]);
+  table("tBest", ["Placa","Entregas","Atrasadas","Índice","Acionamentos"], [...av].sort((a,b) => b.s-a.s || b.e-a.e).slice(0,30).map(line), [1,2,3,4]);
+  table("tAc", ["Placa","Acionamentos"], [...ac.entries()].sort((a,b) => b[1][0]-a[1][0]).slice(0,50).map(([p,a]) => [p, fmtN(a[0])]), [1]);
+}
+
+function pgPar() {
+  const k = K(), ab = k.abertos, par = ab.filter(r => r[3] === "1");
+  document.getElementById("pg-par").innerHTML = `
+  <div class="cards">${card(fmtN(k.parados),"Pedidos parados")}${card(fmtN(sum(par.filter(r => r[2].startsWith("4")),6)),"Parados acima do prazo do cliente final")}${card(fmtN(sum(par.filter(r => r[2].startsWith("3")),6)),"Parados com 2+ dias de atraso")}${card(fmtN(sum(par.filter(r => r[4] === "Sem ocorrência registrada"),6)),"Parados sem ocorrência")}${card(fmtN(k.emAberto),"Total em aberto")}</div>
+  <div class="grid g3">${box("cParCli","Parados por cliente")}${box("cParFar","Farol de atraso dos parados")}${box("cParSit","Parados por situação")}</div>
+  <div class="grid">${box("tParMot","Parados por motivo (última ocorrência)","","tbl")}</div>
+  <div class="note">Parado = pedido em aberto sem movimentação há mais de ${D.parametros.limiteDiasParado} dia(s). Última movimentação = status do portal Boticário ou data do frete (demais clientes). Considera pedidos com previsão até o mês final do filtro.</div>`;
+  const bar = (id, m) => { const e = [...m.entries()].sort((a,b) => b[1][0]-a[1][0]).slice(0,15); chart(id, { type:"bar", data:{ labels:e.map(x => x[0]), datasets:[{ label:"Pedidos", data:e.map(x => x[1][0]), backgroundColor:C.navy }] }, options:{ indexAxis:"y", plugins:{ legend:{ display:false } } } }); };
+  bar("cParCli", group(par, r => r[1], [6])); bar("cParSit", group(par, r => r[5], [6]));
+  const far = group(par, r => r[2].split("|")[0], [6]), fk = [1,2,3,4,5].filter(i => far.get(String(i)));
+  chart("cParFar", { type:"doughnut", data:{ labels: fk.map(i => FAROL[i][0]), datasets:[{ data: fk.map(i => far.get(String(i))[0]), backgroundColor: fk.map(i => FAROL[i][1]) }] } });
+  table("tParMot", ["Motivo","Pedidos parados","Dias médios vencido"], [...group(par, r => r[4], [6,7]).entries()].sort((a,b) => b[1][0]-a[1][0]).map(([m,a]) => [esc(m), fmtN(a[0]), (div(a[1],a[0]) ?? 0).toFixed(1).replace(".",",")]), [1,2]);
+}
+
+function pgRet() {
+  const k = K(), bot = rows("botM");
+  document.getElementById("pg-ret").innerHTML = `
+  <div class="cards">${card(fmtN(k.retAberto),"Retornos em aberto")}${card(fmtN(k.devol),"Devolvidos")}${card(fmtP(div(k.comRet,k.pedBot)),"Taxa de retorno")}${card(fmtN(k.reent),"Reentregas")}${card(fmtN(k.extrav),"Extravios")}${card(fmtR(k.extravNF),"Custo de extravios (NF)")}${card(fmtN(k.acar),"Acareações")}${card(fmtN(k.sinistros),"Sinistros (à parte)")}</div>
+  <div class="grid g2">${box("cRetMes","Retornos, reentregas e extravios por mês")}${box("tRetMot","Retornos em aberto e devolvidos por motivo","","tbl")}</div>
+  <div class="grid g2">${box("cExtCausa","Extravios por causa")}${box("tAcar","Acareações por situação","","tbl")}</div>
+  <div class="note">Fonte: portal Boticário (status atual de cada pedido, mês do último status). GIMBA/KALUNGA não têm status de retorno nas bases. Sinistro (roubo) e avaria ficam fora do custo de extravio.</div>`;
+  const ms = [...group(bot, r => r[0], [10,9]).entries()].sort(), ex = group(bot.filter(r => r[2]==="Extravio"), r => r[0], [6]);
+  chart("cRetMes", { type:"bar", data:{ labels: ms.map(m => fmtM(m[0])), datasets:[{ label:"Com retorno", data: ms.map(m => m[1][0]), backgroundColor:C.navy }, { label:"Reentregas", data: ms.map(m => m[1][1]), backgroundColor:C.gold }, { label:"Extravios", data: ms.map(m => ex.get(m[0])?.[0] || 0), backgroundColor:C.red }] } });
+  table("tRetMot", ["Motivo","Em aberto","Devolvidos","Valor NF em aberto"], [...group(bot.filter(r => r[3]), r => r[3], []).keys()].map(m => { const s = bot.filter(r => r[3] === m); const a = s.filter(r => r[2]==="Retorno em aberto"); return [m, sum(a,6), sum(s.filter(r => r[2]==="Devolvido"),6), sum(a,7)]; }).sort((a,b) => b[1]-a[1] || b[2]-a[2]).map(r => [esc(r[0]), fmtN(r[1]), fmtN(r[2]), fmtR(r[3])]), [1,2,3]);
+  const ca = [...group(bot.filter(r => r[2]==="Extravio"), r => r[4] || "Outros", [6,7]).entries()].sort((a,b) => b[1][0]-a[1][0]);
+  chart("cExtCausa", { type:"bar", data:{ labels: ca.map(x => x[0]), datasets:[{ label:"Extravios", data: ca.map(x => x[1][0]), backgroundColor:C.navy }] }, options:{ indexAxis:"y", plugins:{ legend:{ display:false } } } });
+  table("tAcar", ["Situação","Acareações","Valor NF"], [...group(bot.filter(r => r[5]), r => r[5], [6,7]).entries()].map(([s,a]) => [esc(s), fmtN(a[0]), fmtR(a[1])]), [1,2]);
+}
+
+function pgTor() {
+  const at = rowsAt("atM"), t = i => sum(at, i);
+  document.getElementById("pg-tor").innerHTML = `
+  <div class="cards">${card(fmtN(t(2)),"Ocorrências recebidas")}${card(fmtN(t(3)),"Tratadas")}${card(fmtP(div(t(3),t(2))),"% resolução")}${card(fmtN(t(4)),"Fora do horário")}${card(fmtN(t(5)),"Sem atendimento humano")}${card((div(t(7),t(8)) ?? 0).toFixed(1).replace(".",","),"Tempo médio de tratativa (min)")}${card(fmtP(div(t(6),t(3))),`Tratativas > ${D.parametros.limiteTratativaMin} min`)}</div>
+  <div class="grid g2">${box("cTorMes","Recebidas x tratadas por mês")}${box("cTorHora","Recebidas hora a hora")}</div>
+  <div class="grid">${box("tTorPraca","Por praça (SP x RJ x Dedicado)","","tbl")}</div>
+  <div class="note">Fonte: relatório de atendimento do ConnectOmni (tickets encerrados). Filtro de cliente não se aplica à torre. Sem nomes de atendentes ou contatos no painel público.</div>`;
+  const ms = [...group(at, r => r[0], [2,3]).entries()].sort();
+  chart("cTorMes", { type:"bar", data:{ labels: ms.map(m => fmtM(m[0])), datasets:[{ label:"Recebidas", data: ms.map(m => m[1][0]), backgroundColor:C.navy }, { label:"Tratadas", data: ms.map(m => m[1][1]), backgroundColor:C.gold }] } });
+  const h = group(rowsAt("atH"), r => +r[1], [2]), hs = [...Array(24).keys()];
+  chart("cTorHora", { type:"bar", data:{ labels: hs.map(x => x + "h"), datasets:[{ label:"Recebidas", data: hs.map(x => h.get(x)?.[0] || 0), backgroundColor:C.navy }] }, options:{ plugins:{ legend:{ display:false } } } });
+  table("tTorPraca", ["Praça","Recebidas","Tratadas","% resolução","Fora do horário","Sem humano","> limite","Tempo médio (min)"], [...group(at, r => r[1], [2,3,4,5,6,7,8]).entries()].sort((a,b) => b[1][0]-a[1][0]).map(([p,a]) => [esc(p), fmtN(a[0]), fmtN(a[1]), fmtP(div(a[1],a[0])), fmtN(a[2]), fmtN(a[3]), fmtN(a[4]), (div(a[5],a[6]) ?? 0).toFixed(1).replace(".",",")]), [1,2,3,4,5,6,7]);
+}
+
+const RENDER = { ceo:pgCEO, sla:pgSLA, mot:pgMot, par:pgPar, ret:pgRet, tor:pgTor };
+function render() {
+  Object.values(charts).forEach(c => c.destroy()); charts = {};
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "pg-" + page));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.p === page));
+  RENDER[page]();
+}
+document.getElementById("nav").innerHTML = PAGES.map(([id, n]) => `<button data-p="${id}">${n}</button>`).join("");
+document.getElementById("main").innerHTML = PAGES.map(([id]) => `<section class="page" id="pg-${id}"></section>`).join("");
+document.getElementById("nav").addEventListener("click", e => { if (e.target.dataset.p) { page = e.target.dataset.p; location.hash = page; render(); } });
+["fCli","fDe","fAte"].forEach(id => document.getElementById(id).addEventListener("change", render));
+if (location.hash && RENDER[location.hash.slice(1)]) page = location.hash.slice(1);
+load(); setInterval(load, 10 * 60 * 1000);
+</script>
 </body>
 </html>
