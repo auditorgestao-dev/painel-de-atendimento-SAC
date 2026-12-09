@@ -19,7 +19,7 @@ A tarefa **"EntregaJa - Painel (10 min)"** do Agendador de Tarefas do Windows ro
      senão, o `relatorio atendimento.xlsx`.
 2. O resultado (`data/painel.json`) é publicado no branch `dados`, sempre como um único commit.
 
-O cabeçalho do painel mostra a data de cada fonte. Log: `%LOCALAPPDATA%\EntregaJa\atualizacao.log`.
+O cabeçalho do painel mostra a data de cada fonte. Log: `%USERPROFILE%\EntregaJa\atualizacao.log`. (Fora do AppData de propósito: o app do Claude virtualiza o AppData e a tarefa agendada não enxergaria os arquivos.)
 
 ## Configurar a chave da API do ConnectOmni
 
@@ -31,6 +31,13 @@ powershell -ExecutionPolicy Bypass -File scripts\configurar_chave.ps1
 ```
 
 A placa do motorista é extraída do nome do contato (`cliente_nome`); o cache local guarda só a placa.
+
+## E-mail diário (08:00)
+
+A tarefa **"EntregaJa - E-mail diario 08h"** roda `scripts/enviar_email_diario.ps1` todo dia às 08:00 e envia
+o link do painel e a situação das fontes pelo Outlook deste computador. Os destinatários ficam em
+`%USERPROFILE%\EntregaJa\destinatarios.txt` (um por linha, fora do repositório). Opções: `-Teste` (só para a
+própria conta) e `-Rascunho` (abre sem enviar).
 
 ## Pendências
 

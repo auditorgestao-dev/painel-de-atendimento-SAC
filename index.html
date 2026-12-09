@@ -19,30 +19,51 @@
   nav { display:flex; gap:4px; padding:0 24px; background:#fff; border-bottom:1px solid var(--line); overflow-x:auto; }
   nav button { border:0; background:none; padding:14px 16px; font:600 13px Montserrat, sans-serif; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
   nav button.on { color:var(--navy); border-bottom-color:var(--gold); }
-  .filters { display:flex; gap:12px; padding:14px 24px; flex-wrap:wrap; align-items:end; }
+  .filters { display:flex; gap:10px; padding:14px 24px; flex-wrap:wrap; align-items:end; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
   .filters label { font-size:11px; font-weight:600; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
-  .filters select { font:500 13px Montserrat, sans-serif; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--navy); min-width:170px; }
-  main { padding:0 24px 32px; }
+  .filters select, .filters input { font:500 13px Montserrat, sans-serif; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--navy); min-width:140px; }
+  .filters .per { font-size:11px; color:var(--muted); align-self:center; margin-left:auto; }
+  main { padding:14px 24px 32px; }
   .page { display:none; } .page.on { display:block; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:12px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:12px; }
   .card { background:#fff; border:1px solid var(--line); border-top:4px solid var(--gold); border-radius:10px; padding:12px 14px; }
-  .card .v { font-size:22px; font-weight:700; } .card .l { font-size:11px; color:var(--muted); margin-top:4px; font-weight:500; }
+  .card .v { font-size:21px; font-weight:700; } .card .l { font-size:11px; color:var(--muted); margin-top:4px; font-weight:500; } .card .s { font-size:11px; margin-top:4px; font-weight:600; }
+  .card.red { border-top-color:var(--red); } .card.green { border-top-color:var(--green); } .card.orange { border-top-color:var(--orange); }
   .grid { display:grid; gap:12px; margin-bottom:12px; }
   .g2 { grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); } .g3 { grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); }
+  .gh { grid-template-columns:minmax(280px,1fr) 2fr; }
+  @media (max-width:900px) { .gh { grid-template-columns:1fr; } }
   .box { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; min-width:0; }
   .box h3 { margin:0 0 10px; font-size:13px; font-weight:700; }
   .box .sub { font-size:11px; color:var(--muted); margin:-6px 0 10px; }
   .chart { position:relative; height:280px; }
-  .tbl { max-height:360px; overflow:auto; }
+  .tbl { max-height:380px; overflow:auto; }
   table { width:100%; border-collapse:collapse; font-size:12px; }
   th { position:sticky; top:0; background:var(--navy); color:#fff; text-align:left; padding:7px 8px; font-weight:600; }
   td { padding:6px 8px; border-bottom:1px solid #EEF1F5; } td.n, th.n { text-align:right; }
   tr:hover td { background:#FAFBFC; }
-  .fin { list-style:none; margin:0; padding:0; } .fin li { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #EEF1F5; font-size:13px; }
-  .fin li b { font-weight:700; } .fin li.tot { border-top:2px solid var(--navy); font-weight:700; } .fin li.apart { color:var(--muted); font-style:italic; }
+  .fin { list-style:none; margin:0; padding:0; } .fin li { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid #EEF1F5; font-size:13px; }
+  .fin li b { font-weight:700; text-align:right; } .fin li.tot { border-top:2px solid var(--navy); font-weight:700; } .fin li.apart { color:var(--muted); font-style:italic; }
   .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; }
   .note { background:#FFF6D6; border:1px solid #F1E2A8; border-radius:8px; padding:10px 12px; font-size:11px; line-height:1.5; margin-top:8px; }
   .empty { color:var(--muted); font-size:12px; padding:20px; text-align:center; }
+  .health { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:6px; height:100%; }
+  .health .score { font-size:56px; font-weight:700; line-height:1; }
+  .health .st { font-size:14px; font-weight:700; padding:4px 12px; border-radius:20px; color:#fff; }
+  .health .var { font-size:12px; color:var(--muted); }
+  .bar { height:8px; background:#EEF1F5; border-radius:4px; overflow:hidden; } .bar i { display:block; height:100%; }
+  .up { color:var(--green); font-weight:700; } .down { color:var(--red); font-weight:700; }
+  .acts { list-style:none; margin:0; padding:0; counter-reset:a; }
+  .acts li { border:1px solid var(--line); border-left:5px solid var(--gold); border-radius:8px; padding:10px 12px; margin-bottom:8px; font-size:12.5px; line-height:1.5; }
+  .acts li.p1 { border-left-color:var(--red); } .acts li.p2 { border-left-color:var(--orange); } .acts li.p3 { border-left-color:var(--gold); }
+  .acts li b.t { font-size:13px; } .tag { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:10px; background:#EEF1F5; margin-right:4px; }
+  .tag.p1 { background:#fdecec; color:#b23b3b; } .tag.p2 { background:#fdf0e3; color:#a35a12; } .tag.p3 { background:#fff6d6; color:#7a5d00; }
+  .ia { background:linear-gradient(135deg,#0D285B,#1d3f80); color:#fff; border:0; }
+  .ia h3 { color:var(--gold); } .ia .resumo { font-size:13px; line-height:1.6; }
+  .chat { display:flex; gap:8px; margin-top:10px; } .chat input { flex:1; font:500 13px Montserrat, sans-serif; padding:9px 12px; border:1px solid var(--line); border-radius:8px; }
+  .chat button, .chips button { font:600 12px Montserrat, sans-serif; border:0; border-radius:8px; padding:9px 14px; background:var(--gold); color:var(--navy); cursor:pointer; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .chips button { background:#EEF1F5; padding:6px 10px; font-weight:600; }
+  .resp { margin-top:10px; background:#F7F9FC; border:1px solid var(--line); border-radius:8px; padding:12px; font-size:12.5px; line-height:1.6; min-height:40px; }
   #erro { display:none; margin:24px; padding:16px; background:#fdecec; border:1px solid var(--red); border-radius:8px; }
 </style>
 </head>
@@ -54,85 +75,163 @@
 <nav id="nav"></nav>
 <div class="filters">
   <label>Cliente<select id="fCli"></select></label>
-  <label>Mês inicial<select id="fDe"></select></label>
-  <label>Mês final<select id="fAte"></select></label>
+  <label>Base<select id="fBase"><option value="">Todas as bases</option><option value="SP">São Paulo (SP)</option><option value="RJ">Rio de Janeiro (RJ)</option><option value="Outras">Outras UFs</option></select></label>
+  <label>Período<select id="fAtalho">
+    <option value="hoje">Hoje</option><option value="ontem">Ontem</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option>
+    <option value="mes">Mês atual</option><option value="mesant">Mês anterior</option><option value="90">Últimos 90 dias</option><option value="tudo">Todo o histórico</option><option value="custom">Personalizado</option></select></label>
+  <label>De<input type="date" id="fDe"></label>
+  <label>Até<input type="date" id="fAte"></label>
+  <label>Gráficos<select id="fGran"><option value="dia">Dia a dia</option><option value="mes">Mês a mês</option></select></label>
+  <label>Pedidos em aberto<select id="fPar">
+    <option value="">Todos</option><option value="S">Somente parados</option><option value="N">Somente não parados</option>
+    <option value="1 a 3 dias">Parados 1 a 3 dias</option><option value="4 a 7 dias">Parados 4 a 7 dias</option><option value="8 a 15 dias">Parados 8 a 15 dias</option><option value="Mais de 15 dias">Parados há mais de 15 dias</option></select></label>
+  <div class="per" id="per"></div>
 </div>
 <div id="erro"></div>
 <main id="main"></main>
 
 <script>
-const PAGES = [["ceo","Painel CEO"],["sla","SLA"],["mot","Motoristas (placa)"],["par","Pedidos parados"],["ret","Retornos e extravios"],["tor","Torre de controle"]];
+const PAGES = [["ceo","Painel CEO"],["qua","Gestão da Qualidade"],["sla","SLA"],["mot","Motoristas (placa)"],["par","Pedidos parados"],["ret","Retornos e extravios"],["tor","Torre de controle"]];
 const C = { navy:"#0D285B", gold:"#EFB70E", green:"#27AE60", orange:"#F2994A", red:"#EB5757", gray:"#9AA5B1", blue:"#5B78B0" };
 const FAROL = { 1:["No prazo",C.green], 2:["Atraso de 1 dia",C.gold], 3:["Atraso de 2 dias ou mais",C.orange], 4:["Acima do prazo do cliente final",C.red], 5:["Sem previsão",C.gray] };
-let D = null, charts = {}, page = "ceo";
+const FAIXAS = ["1 a 3 dias","4 a 7 dias","8 a 15 dias","Mais de 15 dias"];
+const BOT = "@BOT", MONO = "BOTICÁRIO MONOMARCA", MULTI = "BOTICÁRIO MULTIMARCAS";
+const BASES = { SP:"São Paulo", RJ:"Rio de Janeiro", Outras:"Outras UFs" };
+let D = null, charts = {}, page = "ceo", minDia = null;
 const fmtN = v => (v ?? 0).toLocaleString("pt-BR", {maximumFractionDigits:0});
 const fmtP = v => v == null || isNaN(v) ? "—" : (v*100).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}) + "%";
 const fmtR = v => v == null ? "—" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const fmtRk = v => v == null ? "—" : Math.abs(v) >= 1e6 ? "R$ " + (v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2}) + " mi" : Math.abs(v) >= 1e4 ? "R$ " + (v/1e3).toLocaleString("pt-BR",{maximumFractionDigits:1}) + " mil" : fmtR(v);
 const fmtM = m => { const [y,mm] = m.split("-"); return ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][+mm-1] + "/" + y.slice(2); };
+const fmtD = d => d.slice(8,10) + "/" + d.slice(5,7);
+const fmtDl = d => d ? d.split("-").reverse().join("/") : "—";
+const pp = v => (v >= 0 ? "+" : "") + (v*100).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}) + " p.p.";
 const div = (a,b) => b ? a/b : null;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0,10); };
+const nDias = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5) + 1;
+const cliNome = c => c === BOT ? "O Boticário (Mono + Multi)" : c;
 
 // ---------- dados ----------
 async function load() {
   try {
-    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    const url = local ? "data/painel.json" : "https://raw.githubusercontent.com/auditorgestao-dev/painel-de-atendimento-SAC/dados/data/painel.json";
-    const r = await fetch(url + "?t=" + Date.now(), {cache:"no-store"});
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    D = await r.json();
+    if (window.DADOS_EMBUTIDOS) {   // relatório em arquivo único: dados já vêm dentro do HTML
+      D = window.DADOS_EMBUTIDOS;
+    } else {
+      const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+      const url = local ? "data/painel.json" : "https://raw.githubusercontent.com/auditorgestao-dev/painel-de-atendimento-SAC/dados/data/painel.json";
+      const r = await fetch(url + "?t=" + Date.now(), {cache:"no-store"});
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      D = await r.json();
+    }
+    if (!D.versao || D.versao < 2) throw new Error("dados no formato antigo; rode de novo o gerar_dados.ps1");
     const g = new Date(D.geradoEm);
-    const fmtD = s => new Date(s).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
-    const fontes = (D.fontes || []).map(f => `${f.nome}: ${fmtD(f.atualizadoEm)}${f.origem === "API" ? "" : " (export.)"}`).join(" · ");
-    document.getElementById("upd").innerHTML = "Processado em " + g.toLocaleString("pt-BR") + " · recarrega a cada 10 min<br><span style='opacity:.8'>Fontes — " + esc(fontes) + "</span>";
+    const fd = s => new Date(s).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+    const fontes = (D.fontes || []).map(f => `${f.nome}: ${fd(f.atualizadoEm)}${f.origem === "API" ? "" : " (export.)"}`).join(" · ");
+    document.getElementById("upd").innerHTML = "Processado em " + g.toLocaleString("pt-BR") + (window.DADOS_EMBUTIDOS ? " · cópia do dia (não recarrega)" : " · recarrega a cada 10 min") + "<br><span style='opacity:.8'>Fontes — " + esc(fontes) + "</span>";
     initFilters(); render();
   } catch (e) {
     const el = document.getElementById("erro"); el.style.display = "block"; el.textContent = "Não foi possível carregar os dados (" + e.message + ").";
   }
 }
 function initFilters() {
-  const cli = new Set(), mes = new Set();
-  for (const k of ["slaM","botM","finE"]) for (const r of D[k]) { cli.add(r[1]); mes.add(r[0]); }
-  const fCli = document.getElementById("fCli"), fDe = document.getElementById("fDe"), fAte = document.getElementById("fAte");
-  const keep = [fCli.value, fDe.value, fAte.value];
-  fCli.innerHTML = '<option value="">Todos os clientes</option>' + [...cli].sort().map(c => `<option>${esc(c)}</option>`).join("");
-  const ms = [...mes].filter(m => /^\d{4}-\d{2}$/.test(m)).sort();
-  const opts = ms.map(m => `<option value="${m}">${fmtM(m)}</option>`).join("");
-  fDe.innerHTML = opts; fAte.innerHTML = opts;
-  const cur = D.dataRef.slice(0,7), lastIdx = Math.max(0, ms.filter(m => m <= cur).length - 1);
-  fCli.value = keep[0] || ""; fDe.value = keep[1] || ms[Math.max(0, lastIdx - 5)]; fAte.value = keep[2] || ms[lastIdx];
+  const cli = new Set(); let mn = D.dataRef;
+  for (const k of ["slaD","botD","finE"]) for (const r of D[k]) { cli.add(r[1]); if (r[0] < mn) mn = r[0]; }
+  minDia = mn;
+  const fCli = document.getElementById("fCli"), keep = fCli.value;
+  fCli.innerHTML = '<option value="">Todos os clientes</option><option value="' + BOT + '">O Boticário (Mono + Multi)</option>' + [...cli].sort().map(c => `<option>${esc(c)}</option>`).join("");
+  fCli.value = keep || "";
+  for (const id of ["fDe","fAte"]) { const el = document.getElementById(id); el.min = minDia; el.max = addDays(D.dataRef, 60); }
+  if (!document.getElementById("fDe").value) { document.getElementById("fAtalho").value = "30"; atalho(); }
 }
-const F = () => ({ cli: document.getElementById("fCli").value, de: document.getElementById("fDe").value, ate: document.getElementById("fAte").value });
-function rows(key, opt = {}) {
-  const f = F();
-  return D[key].filter(r => (!f.cli || r[1] === f.cli) && (opt.noPeriod || (r[0] >= f.de && r[0] <= f.ate)));
+function atalho() {
+  const a = document.getElementById("fAtalho").value, h = D.dataRef; let de, ate = h;
+  if (a === "custom") return;
+  if (a === "hoje") de = h; else if (a === "ontem") de = ate = addDays(h, -1);
+  else if (a === "mes") de = h.slice(0,8) + "01";
+  else if (a === "mesant") { ate = addDays(h.slice(0,8) + "01", -1); de = ate.slice(0,8) + "01"; }
+  else if (a === "tudo") de = minDia; else de = addDays(h, -(+a - 1));
+  document.getElementById("fDe").value = de; document.getElementById("fAte").value = ate;
+  if (a === "hoje" || a === "ontem" || a === "7" || a === "30" || a === "mes" || a === "mesant") document.getElementById("fGran").value = "dia";
+  if (a === "tudo" || a === "90") document.getElementById("fGran").value = "mes";
 }
-function rowsAt(key) { const f = F(); return D[key].filter(r => r[0] >= f.de && r[0] <= f.ate); }
+const val = id => document.getElementById(id).value;
+const F = () => ({ cli: val("fCli"), base: val("fBase"), de: val("fDe"), ate: val("fAte"), gran: val("fGran"), par: val("fPar") });
+function prevRange(f) { const n = nDias(f.de, f.ate); return { ...f, de: addDays(f.de, -n), ate: addDays(f.de, -1) }; }
+const cliOk = (c, f) => !f.cli || (f.cli === BOT ? c === MONO || c === MULTI : c === f.cli);
+const baseOk = (b, f) => !f.base || b === f.base;
+const dateOk = (d, f) => d.length === 7 ? d >= f.de.slice(0,7) && d <= f.ate.slice(0,7) : d >= f.de && d <= f.ate;
+function rows(key, f = F()) { return D[key].filter(r => cliOk(r[1], f) && baseOk(r[2], f) && dateOk(r[0], f)); }
+function atRows(key, f = F()) { return D[key].filter(r => baseOk(r[1], f) && dateOk(r[0], f)); }
+const faixaDe = d => d <= 3 ? FAIXAS[0] : d <= 7 ? FAIXAS[1] : d <= 15 ? FAIXAS[2] : FAIXAS[3];
+const parOk = (parado, faixa, f) => !f.par || (f.par === "S" ? parado : f.par === "N" ? !parado : parado && faixa === f.par);
+// pedidos em aberto: foto de hoje, com previsão até a data final do filtro
+function abRows(f = F()) { return D.abertos.filter(r => cliOk(r[1], f) && baseOk(r[2], f) && (r[0] === "sem previsao" || r[0] <= f.ate) && parOk(r[4] === "1", r[5], f)); }
+function lista(key, f = F()) { return D[key].filter(r => cliOk(r[0], f) && baseOk(r[1], f) && parOk(r[9] >= 1, faixaDe(r[9]), f)); }
 function sum(rs, i) { let s = 0; for (const r of rs) s += +r[i] || 0; return s; }
 function group(rs, keyFn, idxs) { const m = new Map(); for (const r of rs) { const k = keyFn(r); let a = m.get(k); if (!a) { a = idxs.map(() => 0); m.set(k, a); } idxs.forEach((i, j) => a[j] += +r[i] || 0); } return m; }
+const bk = f => r => f.gran === "mes" ? r[0].slice(0,7) : r[0];
+const lbl = f => k => f.gran === "mes" ? fmtM(k) : fmtD(k);
+const farolN = r => +r[3].split("|")[0];
 
 // ---------- indicadores ----------
-function K() {
-  const sla = rows("slaM"), bot = rows("botM"), fin = rows("finE");
-  const abertos = D.abertos.filter(r => { const f = F(); return (!f.cli || r[1] === f.cli) && (r[0] === "sem previsao" || r[0] <= f.ate); });
-  const cat = c => bot.filter(r => r[2] === c);
+function K(f = F()) {
+  const sla = rows("slaD", f), bot = rows("botD", f), fin = rows("finE", f), ab = abRows(f), at = atRows("atD", f);
+  const cat = c => bot.filter(r => r[3] === c), par = ab.filter(r => r[4] === "1"), atr = ab.filter(r => farolN(r) >= 2 && farolN(r) <= 4);
   const k = {
-    eleg: sum(sla,3), prazo: sum(sla,4), atras: sum(sla,5), hAtr: sum(sla,6),
-    abertos, emAberto: sum(abertos,6), parados: sum(abertos.filter(r => r[3] === "1"), 6),
-    vencidos: sum(abertos.filter(r => +r[2].split("|")[0] >= 2 && +r[2].split("|")[0] <= 4), 6),
-    retAberto: sum(cat("Retorno em aberto"),6), retAbertoNF: sum(cat("Retorno em aberto"),7), devol: sum(cat("Devolvido"),6),
-    extrav: sum(cat("Extravio"),6), extravNF: sum(cat("Extravio"),7), avariaNF: sum(cat("Avaria"),7), avarias: sum(cat("Avaria"),6),
-    sinistros: sum(cat("Sinistro"),6), sinistroNF: sum(cat("Sinistro"),7), reent: sum(bot,9), comRet: sum(bot,10), pedBot: sum(bot,6),
-    acar: sum(bot.filter(r => r[5]),6), receitaFrete: sum(bot,8), valorNF: sum(fin,3),
+    eleg: sum(sla,3), prazo: sum(sla,4), atras: sum(sla,5), hAtr: sum(sla,6), entAtrasNF: sum(sla,7),
+    ab, emAberto: sum(ab,8), emAbertoNF: sum(ab,10), par, parados: sum(par,8), paradosNF: sum(par,10),
+    p15: sum(par.filter(r => r[5] === FAIXAS[3]),8), p15NF: sum(par.filter(r => r[5] === FAIXAS[3]),10),
+    atrAb: sum(atr,8), atrAbNF: sum(atr,10), acimaCli: sum(ab.filter(r => farolN(r) === 4),8), acimaCliNF: sum(ab.filter(r => farolN(r) === 4),10),
+    semOcorr: sum(par.filter(r => r[6] === "Sem ocorrência registrada"),8),
+    bot, retAberto: sum(cat("Retorno em aberto"),7), retAbertoNF: sum(cat("Retorno em aberto"),8), devol: sum(cat("Devolvido"),7),
+    extrav: sum(cat("Extravio"),7), extravNF: sum(cat("Extravio"),8), avarias: sum(cat("Avaria"),7), avariaNF: sum(cat("Avaria"),8),
+    sinistros: sum(cat("Sinistro"),7), sinistroNF: sum(cat("Sinistro"),8), pedBot: sum(bot,7), receitaFrete: sum(bot,9),
+    reent: sum(bot,10), comRet: sum(bot,11), freteReent: sum(bot,12), acar: sum(bot.filter(r => r[6]),7),
+    pedidos: sum(fin,3), valorNF: sum(fin,4),
+    atRec: sum(at,2), atTrat: sum(at,3), atFora: sum(at,4), atSemH: sum(at,5), atAcima: sum(at,6), atDur: sum(at,7), atDurN: sum(at,8),
   };
-  const cu = D.parametros.custoUnitReentrega; k.reentCusto = cu == null ? null : k.reent * cu;
-  k.sla = div(k.prazo, k.eleg); k.perdas = k.extravNF + k.avariaNF + (k.reentCusto || 0);
+  const cu = D.parametros.custoUnitReentrega; k.cu = cu; k.reentCusto = cu == null ? null : k.reent * cu;
+  k.sla = div(k.prazo, k.eleg); k.taxaAtraso = div(k.atras, k.eleg); k.taxaRet = div(k.comRet, k.pedBot);
+  k.perdas = k.extravNF + k.avariaNF + (k.reentCusto || 0); k.perdasPct = div(k.extravNF + k.avariaNF, k.valorNF);
+  k.pctParado = div(k.parados, k.emAberto); k.pctAtrAb = div(k.atrAb, k.emAberto); k.resol = div(k.atTrat, k.atRec); k.tmt = div(k.atDur, k.atDurN);
   return k;
 }
 const meta = () => D.parametros.metaSLA;
 const corSLA = s => s == null ? C.gray : s >= meta() ? C.green : s >= meta() - D.parametros.faixaAlertaSLA ? C.gold : C.red;
 
+// Saúde da empresa: média ponderada de notas 0–100 por indicador (faixas e pesos PROVISÓRIOS, validar com o Enzo)
+const lin = (v, bom, ruim) => v == null ? null : Math.max(0, Math.min(100, (v - ruim) / (bom - ruim) * 100));
+function componentes(k) {
+  const p = D.parametros;
+  return [
+    { n:"SLA de entrega", v:k.sla, s:lin(k.sla, p.metaSLA, p.metaSLA - 0.15), w:30, f:fmtP, maior:true, ref:"meta " + fmtP(p.metaSLA) },
+    { n:"Em aberto parados", v:k.pctParado, s:lin(k.pctParado, 0, 0.5), w:20, f:fmtP, maior:false, ref:"0% ideal · 50% = nota 0", foto:true },
+    { n:"Em aberto com atraso", v:k.pctAtrAb, s:lin(k.pctAtrAb, 0, 0.5), w:10, f:fmtP, maior:false, ref:"0% ideal · 50% = nota 0", foto:true },
+    { n:"Taxa de retorno (Boticário)", v:k.taxaRet, s:lin(k.taxaRet, p.limiteTaxaRetorno, p.limiteTaxaRetorno * 3), w:15, f:fmtP, maior:false, ref:"limite " + fmtP(p.limiteTaxaRetorno) },
+    { n:"Perdas (extravio + avaria) / NF", v:k.perdasPct, s:lin(k.perdasPct, 0, 0.02), w:15, f:fmtP, maior:false, ref:"0% ideal · 2% = nota 0" },
+    { n:"Resolução da torre de controle", v:k.resol, s:lin(k.resol, 0.95, 0.6), w:10, f:fmtP, maior:true, ref:"95% ideal · 60% = nota 0" },
+  ];
+}
+function saude(f) {
+  const g = { ...f, par:"" }, k = K(g), kp = K(prevRange(g)), c = componentes(k), cp = componentes(kp);
+  const nota = cs => { let s = 0, w = 0; for (const x of cs) if (x.s != null) { s += x.s * x.w; w += x.w; } return w ? s / w : null; };
+  const quedas = [];
+  const cmp = (n, a, b, maior, fm) => { if (a == null || b == null) return; const d = a - b; if (Math.abs(d) < 1e-9) return; if ((maior && d < 0) || (!maior && d > 0)) quedas.push({ n, a, b, d, fm }); };
+  cmp("SLA de entrega", k.sla, kp.sla, true, fmtP);
+  cmp("Taxa de atraso nas entregas", k.taxaAtraso, kp.taxaAtraso, false, fmtP);
+  cmp("Taxa de retorno (Boticário)", k.taxaRet, kp.taxaRet, false, fmtP);
+  cmp("Perdas (extravio + avaria) / NF", k.perdasPct, kp.perdasPct, false, fmtP);
+  cmp("Extravios (quantidade)", k.extrav, kp.extrav, false, fmtN);
+  cmp("Reentregas", k.reent, kp.reent, false, fmtN);
+  cmp("Resolução da torre", k.resol, kp.resol, true, fmtP);
+  cmp("Tempo médio de tratativa (min)", k.tmt, kp.tmt, false, v => (v ?? 0).toFixed(1).replace(".",","));
+  const n = nota(c), np = nota(cp);
+  return { k, kp, c, n, np, quedas, st: n == null ? ["Sem dados", C.gray] : n >= 80 ? ["Saudável", C.green] : n >= 60 ? ["Atenção", C.orange] : ["Crítico", C.red] };
+}
+
 // ---------- componentes ----------
-const card = (v, l) => `<div class="card"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+const card = (v, l, s = "", cls = "") => `<div class="card ${cls}"><div class="v">${v}</div><div class="l">${l}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
 const box = (id, t, sub = "", cls = "chart") => `<div class="box"><h3>${t}</h3>${sub ? `<div class="sub">${sub}</div>` : ""}<div class="${cls}" id="${id}"></div></div>`;
 function table(id, head, body, numCols = []) {
   const el = document.getElementById(id);
@@ -141,89 +240,287 @@ function table(id, head, body, numCols = []) {
     body.map(r => `<tr>${r.map((c, i) => `<td class="${numCols.includes(i) ? "n" : ""}">${c}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
 }
 function chart(id, cfg) {
-  const host = document.getElementById(id); host.innerHTML = "<canvas></canvas>";
+  const host = document.getElementById(id);
+  if (typeof Chart === "undefined") { host.innerHTML = '<div class="empty">Gráfico indisponível sem internet. Os números estão nos cartões e tabelas.</div>'; return; }
+  host.innerHTML = "<canvas></canvas>";
   cfg.options = Object.assign({ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:"top", labels:{ font:{family:"Montserrat", size:11}, color:C.navy } } },
     scales: cfg.type === "doughnut" ? undefined : { x:{ ticks:{ color:C.navy, font:{family:"Montserrat", size:10} }, grid:{ display:false } }, y:{ ticks:{ color:C.navy, font:{family:"Montserrat", size:10} }, grid:{ color:"#EEF1F5" } } } }, cfg.options || {});
   charts[id] = new Chart(host.firstChild, cfg);
 }
 const pctAxis = { ticks:{ callback: v => (v*100).toFixed(0) + "%", color:C.navy }, grid:{ color:"#EEF1F5" } };
+const seta = (a, b, maior, fm = fmtP) => a == null || b == null ? '<span style="color:#9AA5B1">sem comparação</span>' : Math.abs(a-b) < 1e-9 ? "estável" :
+  `<span class="${(a > b) === maior ? "up" : "down"}">${a > b ? "▲" : "▼"} ${fm === fmtP ? pp(a-b) : fm(Math.abs(a-b))}</span> vs período anterior`;
+const dotSt = (ok, alerta) => `<span class="dot" style="background:${ok ? C.green : alerta ? C.gold : C.red}"></span>`;
+
+// comparativos reutilizados no CEO e na Qualidade
+function compRows(fs) {
+  return fs.map(([nome, f]) => { const k = K(f); return [nome, fmtN(k.pedidos), `<span class="dot" style="background:${corSLA(k.sla)}"></span>${fmtP(k.sla)}`, fmtN(k.emAberto),
+    fmtN(k.parados), fmtR(k.paradosNF), fmtR(k.atrAbNF), fmtP(k.taxaRet), fmtN(k.reent), fmtR(k.extravNF), k.receitaFrete ? fmtR(k.receitaFrete) : "—"]; });
+}
+const compHead = ["", "Pedidos (previsão no período)", "SLA", "Em aberto", "Parados", "Valor parado (NF)", "Valor em atraso (NF)", "Taxa de retorno", "Reentregas", "Extravios (NF)", "Receita de frete"];
+const compNum = [1,2,3,4,5,6,7,8,9,10];
 
 // ---------- páginas ----------
 function pgCEO() {
-  const k = K(), f = F();
-  const months = [...group(rows("slaM"), r => r[0], [3,4]).entries()].sort();
-  const porCli = [...group(rows("slaM"), r => r[1], [3,4]).entries()].map(([c,a]) => [c, div(a[1],a[0]), a[0]]).filter(x => x[2] > 0).sort((a,b) => a[1]-b[1]);
-  const far = group(k.abertos, r => r[2].split("|")[0], [6]);
+  const f = F(), k = K(f), h = saude(f), kp = h.kp;
+  const series = [...group(rows("slaD", f), bk(f), [3,4]).entries()].sort();
+  const porCli = [...group(rows("slaD", f), r => r[1], [3,4]).entries()].map(([c,a]) => [c, div(a[1],a[0]), a[0]]).filter(x => x[2] > 0).sort((a,b) => a[1]-b[1]);
+  const far = group(k.ab, r => r[3].split("|")[0], [8]);
+  const cuTxt = k.cu == null ? "custo unitário não informado" : fmtR(k.cu) + " por reentrega";
   const html = `
-  <div class="cards">${card(fmtP(k.sla),"SLA (entregas no prazo)")}${card(fmtN(k.eleg),"Entregas elegíveis")}${card(fmtN(k.atras),"Entregues com atraso")}${card(fmtN(k.emAberto),"Pedidos em aberto")}${card(fmtN(k.parados),"Pedidos parados")}${card(fmtN(k.retAberto),"Retornos em aberto")}${card(fmtN(k.extrav),"Extravios")}</div>
-  <div class="grid g2">${box("cSlaMes","Evolução mensal do SLA x meta")}${box("cSlaCli","SLA por cliente","verde = na meta · amarelo = alerta · vermelho = abaixo")}</div>
+  <div class="grid gh">
+    <div class="box"><h3>Saúde da empresa</h3><div class="health">
+      <div class="score" style="color:${h.st[1]}">${h.n == null ? "—" : Math.round(h.n)}</div>
+      <div class="st" style="background:${h.st[1]}">${h.st[0]}</div>
+      <div class="var">${h.np == null || h.n == null ? "sem período anterior para comparar" : `${h.n >= h.np ? '<span class="up">▲' : '<span class="down">▼'} ${Math.abs(h.n - h.np).toFixed(1).replace(".",",")} pts</span> vs período anterior (${Math.round(h.np)})`}</div>
+      <div class="var">${fmtN(h.quedas.length)} indicador(es) em queda</div></div></div>
+    <div class="box"><h3>Indicadores em queda no período</h3><div class="sub">Comparação com o mesmo número de dias imediatamente antes (${fmtDl(prevRange(f).de)} a ${fmtDl(prevRange(f).ate)})</div><div class="tbl" id="tQuedas"></div></div>
+  </div>
+  <div class="cards">
+    ${card(fmtP(k.sla), "SLA (entregas no prazo)", seta(k.sla, kp.sla, true), k.sla == null ? "" : k.sla >= meta() ? "green" : "red")}
+    ${card(fmtN(k.eleg), "Entregas elegíveis", fmtN(k.atras) + " com atraso")}
+    ${card(fmtRk(k.paradosNF), "Valor de pedidos parados (NF)", fmtN(k.parados) + " pedidos · " + fmtN(k.p15) + " há +15 dias", k.paradosNF ? "red" : "")}
+    ${card(fmtRk(k.atrAbNF), "Valor de pedidos em atraso (em aberto)", fmtN(k.atrAb) + " pedidos após a previsão", k.atrAbNF ? "orange" : "")}
+    ${card(fmtRk(k.entAtrasNF), "Valor entregue com atraso (NF)", fmtN(k.atras) + " entregas")}
+    ${card(fmtN(k.reent), "Reentregas", cuTxt + (k.reentCusto != null ? " · total " + fmtR(k.reentCusto) : ""))}
+    ${card(fmtN(k.emAberto), "Pedidos em aberto", fmtRk(k.emAbertoNF) + " em NF")}
+    ${card(fmtRk(k.extravNF), "Extravios (NF)", fmtN(k.extrav) + " pedidos")}
+  </div>
+  <div class="grid g2">${box("cSlaMes", "Evolução do SLA x meta", f.gran === "mes" ? "mês a mês" : "dia a dia (data prevista)")}${box("cSlaCli","SLA por cliente","verde = na meta · amarelo = alerta · vermelho = abaixo")}</div>
   <div class="grid g2">${box("cFarol","Farol de atraso dos pedidos em aberto","1 dia · 2 dias ou mais · acima do prazo do cliente final")}
     <div class="box"><h3>Visão financeira consolidada</h3><div class="sub">Sinistro à parte, fora do total de perdas</div><ul class="fin" id="finCons"></ul></div></div>
-  <div class="grid">${box("tFinCli","Visão financeira por cliente","Use os filtros Cliente e Mês no topo. Sinistro à parte.","tbl")}</div>
-  <div class="note">SLA = entregas no prazo ÷ entregas elegíveis (1º CT-e de cada NF, mês da previsão). Farol: amarelo/laranja = dias após a previsão do ESL; vermelho = passou do Prazo Cliente do portal Boticário (só existe para clientes Boticário). Financeiro: perdas e exposição pelo valor da NF; receita de frete disponível só para Boticário (campo "Valor do frete" do portal) — GIMBA, KALUNGA e demais dependem do relatório "Margem de Contribuição" do ESL. Custo de reentrega exige o custo unitário em Parametros.csv. Metas e limites são provisórios até validação do Enzo.</div>`;
+  <div class="grid">${box("tBot","O Boticário: Monomarca × Multimarcas","Segue os filtros de base, período e pedidos em aberto","tbl")}</div>
+  <div class="grid">${box("tBase","Bases: São Paulo × Rio de Janeiro","Base pela UF de destino da entrega","tbl")}</div>
+  <div class="grid">${box("tFinCli","Visão financeira por cliente","Sinistro à parte","tbl")}</div>
+  <div class="note"><b>Saúde da empresa</b> = nota de 0 a 100, média ponderada de: SLA (30%), % do em aberto parado (20%), taxa de retorno (15%), perdas sobre NF (15%), % do em aberto com atraso (10%) e resolução da torre (10%). Abaixo de 60 = crítico; 60 a 79 = atenção; 80+ = saudável. Pesos e faixas são <b>provisórios até validação do Enzo</b>. Parados e atraso em aberto são foto de hoje (não têm histórico para comparar).
+  Valor dos pedidos = valor da NF no ESL. Parado = em aberto sem movimentação há mais de ${D.parametros.limiteDiasParado} dia(s). Custo por reentrega depende do custo unitário em Parametros.csv (a definir pelo Financeiro); a receita de frete vem só do portal Boticário.</div>`;
   document.getElementById("pg-ceo").innerHTML = html;
-  chart("cSlaMes", { type:"line", data:{ labels: months.map(m => fmtM(m[0])), datasets:[
-    { label:"SLA", data: months.map(m => div(m[1][1], m[1][0])), borderColor:C.navy, backgroundColor:C.navy, tension:.25, borderWidth:3 },
-    { label:"Meta", data: months.map(() => meta()), borderColor:C.gold, borderDash:[6,4], pointRadius:0, borderWidth:2 }] }, options:{ scales:{ y: pctAxis } } });
+  table("tQuedas", ["Indicador","Atual","Anterior","Variação"], h.quedas.map(q => [esc(q.n), q.fm(q.a), q.fm(q.b), `<span class="down">${q.fm === fmtP ? pp(q.a - q.b) : (q.a > q.b ? "+" : "") + q.fm(q.a - q.b)}</span>`]), [1,2,3]);
+  if (!h.quedas.length) document.getElementById("tQuedas").innerHTML = '<div class="empty">Nenhum indicador caiu em relação ao período anterior.</div>';
+  chart("cSlaMes", { type:"line", data:{ labels: series.map(m => lbl(f)(m[0])), datasets:[
+    { label:"SLA", data: series.map(m => div(m[1][1], m[1][0])), borderColor:C.navy, backgroundColor:C.navy, tension:.25, borderWidth:3, pointRadius: f.gran === "mes" ? 3 : 1 },
+    { label:"Meta", data: series.map(() => meta()), borderColor:C.gold, borderDash:[6,4], pointRadius:0, borderWidth:2 }] }, options:{ scales:{ y: pctAxis } } });
   chart("cSlaCli", { type:"bar", data:{ labels: porCli.map(x => x[0]), datasets:[{ label:"SLA", data: porCli.map(x => x[1]), backgroundColor: porCli.map(x => corSLA(x[1])) }] },
     options:{ indexAxis:"y", plugins:{ legend:{ display:false } }, scales:{ x: pctAxis } } });
   const fk = [1,2,3,4,5].filter(i => far.get(String(i)));
   chart("cFarol", { type:"doughnut", data:{ labels: fk.map(i => FAROL[i][0]), datasets:[{ data: fk.map(i => far.get(String(i))[0]), backgroundColor: fk.map(i => FAROL[i][1]) }] }, options:{ plugins:{ legend:{ position:"right" } } } });
   document.getElementById("finCons").innerHTML = `
-    <li><span>Valor de NF transportado</span><b>${fmtR(k.valorNF)}</b></li>
+    <li><span>Valor de NF transportado (previsão no período)</span><b>${fmtR(k.valorNF)}</b></li>
     <li><span>Receita de frete (Boticário)</span><b>${fmtR(k.receitaFrete)}</b></li>
+    <li><span>Pedidos parados (${fmtN(k.parados)})</span><b>${fmtR(k.paradosNF)}</b></li>
+    <li><span>Pedidos em aberto em atraso (${fmtN(k.atrAb)})</span><b>${fmtR(k.atrAbNF)}</b></li>
+    <li><span>Entregues com atraso (${fmtN(k.atras)})</span><b>${fmtR(k.entAtrasNF)}</b></li>
     <li><span>Extravios (NF)</span><b>${fmtR(k.extravNF)}</b></li>
     <li><span>Avarias (NF)</span><b>${fmtR(k.avariaNF)}</b></li>
-    <li><span>Reentregas (${fmtN(k.reent)} × custo unitário)</span><b>${k.reentCusto == null ? "custo unitário não informado" : fmtR(k.reentCusto)}</b></li>
+    <li><span>Reentregas (${fmtN(k.reent)} × custo por reentrega)</span><b>${k.reentCusto == null ? "custo unitário não informado" : fmtR(k.reentCusto)}</b></li>
+    <li class="apart"><span>Frete original dos pedidos reentregues (referência; reentrega não gera receita nova)</span><b>${fmtR(k.freteReent)}</b></li>
     <li class="tot"><span>Perdas operacionais</span><b>${fmtR(k.perdas)} · ${fmtP(div(k.perdas, k.valorNF))} da NF</b></li>
     <li><span>Exposição em retornos abertos (NF)</span><b>${fmtR(k.retAbertoNF)}</b></li>
     <li class="apart"><span>Sinistros — à parte (${fmtN(k.sinistros)})</span><b>${fmtR(k.sinistroNF)}</b></li>`;
-  // financeiro por cliente
-  const cu = D.parametros.custoUnitReentrega, m = new Map();
-  const g = c => { if (!m.has(c)) m.set(c, { nf:0, fr:0, ex:0, av:0, re:0, ra:0, si:0 }); return m.get(c); };
-  for (const r of rows("finE")) g(r[1]).nf += +r[3];
-  for (const r of rows("botM")) { const o = g(r[1]); o.fr += +r[8]; o.re += +r[9]; if (r[2]==="Extravio") o.ex += +r[7]; if (r[2]==="Avaria") o.av += +r[7]; if (r[2]==="Retorno em aberto") o.ra += +r[7]; if (r[2]==="Sinistro") o.si += +r[7]; }
-  const body = [...m.entries()].map(([c,o]) => { const rc = cu == null ? 0 : o.re * cu, p = o.ex + o.av + rc; return [c, o, rc, p]; }).sort((a,b) => b[3]-a[3] || b[1].nf-a[1].nf)
-    .map(([c,o,rc,p]) => [esc(c), fmtR(o.nf), o.fr ? fmtR(o.fr) : "—", fmtR(o.ex), fmtR(o.av), cu == null ? "—" : fmtR(rc), "<b>"+fmtR(p)+"</b>", fmtP(div(p,o.nf)), fmtR(o.ra), fmtR(o.si)]);
-  table("tFinCli", ["Cliente","NF transportada","Receita de frete","Extravios","Avarias","Reentregas","Perdas operacionais","% sobre NF","Exposição retorno aberto","Sinistros (à parte)"], body, [1,2,3,4,5,6,7,8,9]);
+  table("tBot", compHead, compRows([["Monomarca", { ...f, cli:MONO }], ["Multimarcas", { ...f, cli:MULTI }], ["<b>Total O Boticário</b>", { ...f, cli:BOT }]]), compNum);
+  table("tBase", compHead, compRows([["São Paulo", { ...f, base:"SP" }], ["Rio de Janeiro", { ...f, base:"RJ" }], ["Outras UFs", { ...f, base:"Outras" }]]), compNum);
+  const cu = k.cu, m = new Map();
+  const g = c => { if (!m.has(c)) m.set(c, { nf:0, fr:0, ex:0, av:0, re:0, ra:0, si:0, pa:0, at:0 }); return m.get(c); };
+  for (const r of rows("finE", f)) g(r[1]).nf += +r[4];
+  for (const r of k.bot) { const o = g(r[1]); o.fr += +r[9]; o.re += +r[10]; if (r[3]==="Extravio") o.ex += +r[8]; if (r[3]==="Avaria") o.av += +r[8]; if (r[3]==="Retorno em aberto") o.ra += +r[8]; if (r[3]==="Sinistro") o.si += +r[8]; }
+  for (const r of k.par) g(r[1]).pa += +r[10];
+  for (const r of k.ab) if (farolN(r) >= 2 && farolN(r) <= 4) g(r[1]).at += +r[10];
+  const body = [...m.entries()].map(([c,o]) => { const rc = cu == null ? 0 : o.re * cu, p = o.ex + o.av + rc; return [c, o, rc, p]; }).sort((a,b) => b[3]-a[3] || b[1].pa-a[1].pa || b[1].nf-a[1].nf)
+    .map(([c,o,rc,p]) => [esc(c), fmtR(o.nf), o.fr ? fmtR(o.fr) : "—", fmtR(o.pa), fmtR(o.at), fmtR(o.ex), fmtR(o.av), cu == null ? "—" : fmtR(rc), "<b>"+fmtR(p)+"</b>", fmtP(div(p,o.nf)), fmtR(o.ra), fmtR(o.si)]);
+  table("tFinCli", ["Cliente","NF transportada","Receita de frete","Parados (NF)","Em atraso (NF)","Extravios","Avarias","Reentregas","Perdas operacionais","% sobre NF","Exposição retorno aberto","Sinistros (à parte)"], body, [1,2,3,4,5,6,7,8,9,10,11]);
+}
+
+// ---------- Gestão da Qualidade: assistente de regras ----------
+const AREA = { op:"Operações", qa:"Qualidade e Atendimento", fin:"Financeiro", cap:"Captação", com:"Comercial" };
+function acaoMotivo(m) {
+  const t = (m || "").toLowerCase();
+  if (/ausente/.test(t)) return "avisar o destinatário antes da saída (WhatsApp/SMS) e confirmar a janela de entrega";
+  if (/endere|localizado|mudou/.test(t)) return "validar endereço e CEP antes da roteirização e pedir ponto de referência; cobrar do embarcador o cadastro correto";
+  if (/fechado/.test(t)) return "ajustar a janela das entregas comerciais ao horário de funcionamento do destino";
+  if (/recus/.test(t)) return "registrar a evidência da recusa e alinhar com o embarcador a causa (pedido duplicado, avaria, atraso)";
+  if (/coleta/.test(t)) return "cobrar a coleta pendente no hub e reprogramar no mesmo dia";
+  if (/operacional/.test(t)) return "levantar caso a caso com a operação o que é o 'problema operacional' e eliminar a causa na origem";
+  if (/devolu/.test(t)) return "concluir as devoluções em curso e devolver ao CD dentro do prazo para não virar extravio";
+  if (/acesso/.test(t)) return "definir roteiro alternativo (veículo menor ou ponto de apoio) para as áreas de difícil acesso";
+  return "analisar os casos com a operação e corrigir a causa na origem";
+}
+function diagnostico(f) {
+  const g = { ...f, par:"" }, h = saude(g), k = h.k, kp = h.kp, p = D.parametros, acoes = [];
+  const add = (prio, area, titulo, evid, acao, prazo, impacto = 0) => acoes.push({ prio, area, titulo, evid, acao, prazo, impacto });
+  const top = (rs, keyFn, iq, iv) => [...group(rs, keyFn, iv == null ? [iq] : [iq, iv]).entries()].sort((a,b) => b[1][0]-a[1][0]);
+  // SLA
+  if (k.sla != null && k.sla < p.metaSLA) {
+    const sla = rows("slaD", g), cli = top(sla, r => r[1], 5)[0], cid = top(rows("cidD", g), r => r[3], 5)[0];
+    const bs = ["SP","RJ"].map(b => [b, K({ ...g, base:b }).sla]).filter(x => x[1] != null).sort((a,b) => a[1]-b[1])[0];
+    add(k.sla < p.metaSLA - p.faixaAlertaSLA ? 1 : 2, [AREA.op], "SLA abaixo da meta",
+      `SLA ${fmtP(k.sla)} contra meta de ${fmtP(p.metaSLA)} (${pp(k.sla - p.metaSLA)}); ${fmtN(k.atras)} entregas atrasadas${kp.sla != null ? ", " + (k.sla >= kp.sla ? "melhorando" : "piorando") + " em relação ao período anterior (" + fmtP(kp.sla) + ")" : ""}.`,
+      `Começar por ${esc(cli ? cli[0] : "—")} (${fmtN(cli ? cli[1][0] : 0)} atrasos) e pela cidade ${esc(cid ? cid[0] : "—")} (${fmtN(cid ? cid[1][0] : 0)} atrasos)${bs ? `; a base com pior SLA é ${BASES[bs[0]]} (${fmtP(bs[1])})` : ""}. Revisar roteirização, horário de saída e capacidade de veículos dessas rotas.`, "7 dias", k.entAtrasNF);
+  }
+  // Parados
+  if (k.parados > 0) {
+    const mot = top(k.par.filter(r => r[6] !== "Sem ocorrência registrada"), r => r[6], 8)[0];
+    add(k.p15 > 0 || k.pctParado > 0.2 ? 1 : 2, [AREA.op, AREA.qa], "Pedidos parados",
+      `${fmtN(k.parados)} pedidos parados (${fmtR(k.paradosNF)} em NF), ${fmtP(k.pctParado)} do que está em aberto; ${fmtN(k.p15)} parados há mais de 15 dias (${fmtR(k.p15NF)}).`,
+      `Fazer varredura diária dos parados, começando pelos mais antigos e de maior valor (lista na aba Pedidos parados). Cada pedido precisa sair do dia com dono, próxima ação e data${mot ? `. Motivo com ocorrência mais comum: "${esc(mot[0])}" (${fmtN(mot[1][0])}), ${acaoMotivo(mot[0])}` : ""}.`, "Imediato", k.paradosNF);
+  }
+  if (k.semOcorr > 0) add(k.semOcorr > k.parados * 0.5 ? 1 : 2, [AREA.qa], "Parados sem ocorrência registrada",
+    `${fmtN(k.semOcorr)} dos ${fmtN(k.parados)} parados (${fmtP(div(k.semOcorr, k.parados))}) não têm nenhuma ocorrência registrada.`,
+    "Exigir registro de ocorrência no ESL/portal para todo pedido sem movimentação no dia. Sem registro não há como cobrar a operação nem responder ao cliente. Medir diariamente a % de parados sem ocorrência.", "Imediato");
+  if (k.acimaCli > 0) add(1, [AREA.qa, AREA.op], "Pedidos acima do prazo do cliente final",
+    `${fmtN(k.acimaCli)} pedidos em aberto já passaram do prazo prometido ao cliente final (${fmtR(k.acimaCliNF)}).`,
+    "Priorizar esses pedidos na rota do próximo dia e comunicar o embarcador com nova previsão antes que o cliente final reclame.", "Imediato", k.acimaCliNF);
+  // Retorno
+  if (k.taxaRet != null && k.taxaRet > p.limiteTaxaRetorno) {
+    const ms = top(k.bot.filter(r => r[4]), r => r[4], 7).slice(0, 2);
+    add(k.taxaRet > p.limiteTaxaRetorno * 2 ? 1 : 2, [AREA.qa, AREA.op], "Taxa de retorno acima do limite",
+      `Taxa de retorno ${fmtP(k.taxaRet)} contra limite de ${fmtP(p.limiteTaxaRetorno)}; ${fmtN(k.retAberto)} retornos ainda em aberto (${fmtR(k.retAbertoNF)}).`,
+      ms.length ? ms.map(m => `"${esc(m[0])}" (${fmtN(m[1][0])}): ${acaoMotivo(m[0])}`).join("; ") + "." : "Analisar os motivos de retorno com a operação.", "30 dias", k.retAbertoNF);
+  }
+  // Extravio
+  if (k.extrav > 0) {
+    const ca = top(k.bot.filter(r => r[3] === "Extravio"), r => r[5] || "Outros", 7, 8)[0];
+    add(k.perdasPct != null && k.perdasPct > 0.005 ? 1 : 2, [AREA.qa, AREA.fin], "Extravios",
+      `${fmtN(k.extrav)} extravios (${fmtR(k.extravNF)}), ${fmtP(k.perdasPct)} da NF transportada com avarias${kp.extrav != null ? `; período anterior: ${fmtN(kp.extrav)}` : ""}.`,
+      `Causa principal: ${esc(ca ? ca[0] : "—")} (${fmtN(ca ? ca[1][0] : 0)}). Abrir acareação dentro do prazo, conferir a carta controle no hub e o Financeiro provisionar o valor em risco.`, "7 dias", k.extravNF);
+  }
+  // Reentrega
+  if (k.reent > 0) add(k.cu == null ? 2 : 3, k.cu == null ? [AREA.fin] : [AREA.op], k.cu == null ? "Custo da reentrega não medido" : "Custo das reentregas",
+    `${fmtN(k.reent)} reentregas no período (${fmtP(div(k.reent, k.pedBot))} dos pedidos Boticário). Reentrega não gera receita nova${k.reentCusto != null ? `; custo estimado ${fmtR(k.reentCusto)}` : ""}.`,
+    k.cu == null ? "Financeiro informar o custo unitário da reentrega (Parametros.csv) para o painel calcular o custo total e o custo por reentrega. Enquanto isso, a operação deve atacar os motivos de retorno acima." : "Reduzir a reentrega atacando os dois principais motivos de retorno; acompanhar o custo semanalmente.", "30 dias", k.reentCusto || 0);
+  // Placas
+  const minP = p.minEntregasPlaca, pl = [...group(rows("plaD", g), r => r[3], [4,5]).entries()].filter(([,a]) => a[0] >= minP).map(([pl,a]) => [pl, a[0], div(a[1],a[0])]);
+  const crit = pl.filter(x => x[2] < 0.88).sort((a,b) => a[2]-b[2]);
+  if (crit.length) add(2, [AREA.op, AREA.cap], "Motoristas (placas) críticos",
+    `${fmtN(crit.length)} de ${fmtN(pl.length)} placas avaliadas abaixo de 88% de entregas no prazo. Piores: ${crit.slice(0,3).map(x => x[0] + " (" + fmtP(x[2]) + ")").join(", ")}.`,
+    "Feedback individual com cada motorista, acompanhar por 2 semanas; reincidentes vão para a Captação avaliar substituição do agregado.", "15 dias");
+  // Torre
+  if (k.atRec > 0 && (k.resol < 0.9 || div(k.atAcima, k.atTrat) > 0.3)) {
+    const hr = [...group(atRows("atH", g), r => +r[2], [3]).entries()].sort((a,b) => b[1][0]-a[1][0])[0];
+    add(2, [AREA.qa], "Torre de controle",
+      `Resolução ${fmtP(k.resol)}; ${fmtP(div(k.atAcima, k.atTrat))} das tratativas passam de ${p.limiteTratativaMin} min; ${fmtN(k.atFora)} contatos fora do horário.`,
+      `Reforçar a escala no horário de pico (${hr ? hr[0] + "h" : "—"}), padronizar respostas para os motivos mais comuns e retornar os contatos fora do horário na primeira hora do dia.`, "15 dias");
+  }
+  // Bases
+  const sp = K({ ...g, base:"SP" }), rj = K({ ...g, base:"RJ" });
+  if (sp.sla != null && rj.sla != null && Math.abs(sp.sla - rj.sla) > 0.03) {
+    const [pior, melhor, kp1, km] = sp.sla < rj.sla ? ["São Paulo", "Rio de Janeiro", sp, rj] : ["Rio de Janeiro", "São Paulo", rj, sp];
+    add(2, [AREA.op], `Base ${pior} abaixo da base ${melhor}`, `SLA ${pior} ${fmtP(kp1.sla)} x ${melhor} ${fmtP(km.sla)}; parados ${pior}: ${fmtN(kp1.parados)} (${fmtR(kp1.paradosNF)}).`,
+      `Levar as práticas da base ${melhor} para ${pior}: horário de saída, conferência no hub e tratativa diária de parados.`, "15 dias", kp1.paradosNF);
+  }
+  // Comercial: cliente grande com SLA crítico
+  const cs = [...group(rows("slaD", g), r => r[1], [3,4]).entries()].map(([c,a]) => [c, a[0], div(a[1],a[0])]), tot = cs.reduce((s,x) => s + x[1], 0);
+  const cg = cs.filter(x => x[1] >= tot * 0.05 && x[2] < p.metaSLA - p.faixaAlertaSLA).sort((a,b) => a[2]-b[2]);
+  if (cg.length) add(3, [AREA.com, AREA.op], "Clientes relevantes com SLA crítico", cg.map(x => `${esc(x[0])}: ${fmtP(x[2])} em ${fmtN(x[1])} entregas`).join("; ") + ".",
+    "Comercial antecipar a conversa com o cliente levando o plano de correção da operação, antes que vire reclamação formal ou multa contratual.", "15 dias");
+  acoes.sort((a,b) => a.prio - b.prio || b.impacto - a.impacto);
+  return { h, k, kp, acoes };
+}
+function resumoIA(d) {
+  const { h, acoes } = d, p1 = acoes.filter(a => a.prio === 1).length;
+  if (!acoes.length) return "Todos os indicadores estão dentro da meta no filtro escolhido. Manter a rotina de acompanhamento diário.";
+  return `A saúde da operação está em <b>${h.n == null ? "—" : Math.round(h.n)}/100 (${h.st[0]})</b>${h.np != null && h.n != null ? `, ${h.n >= h.np ? "melhor" : "pior"} que no período anterior (${Math.round(h.np)})` : ""}. Encontrei <b>${acoes.length} frente(s) de ação</b>, ${p1} urgente(s). ` +
+    `O caminho recomendado é começar por <b>${acoes[0].titulo}</b>${acoes[1] ? `, depois <b>${acoes[1].titulo}</b>` : ""}${acoes[2] ? ` e <b>${acoes[2].titulo}</b>` : ""}. ` +
+    `${h.quedas.length ? `Indicadores que caíram: ${h.quedas.map(q => q.n).join(", ")}.` : "Nenhum indicador caiu em relação ao período anterior."}`;
+}
+const PRIO = { 1:"Urgente", 2:"Importante", 3:"Melhoria" };
+function pgQua() {
+  const f = F(), d = diagnostico(f), { h, k, kp } = d, p = D.parametros;
+  document.getElementById("pg-qua").innerHTML = `
+  <div class="grid gh">
+    <div class="box"><h3>Saúde da empresa</h3><div class="health"><div class="score" style="color:${h.st[1]}">${h.n == null ? "—" : Math.round(h.n)}</div><div class="st" style="background:${h.st[1]}">${h.st[0]}</div>
+      <div class="var">${h.np == null ? "" : "período anterior: " + Math.round(h.np)}</div></div></div>
+    <div class="box ia"><h3>Assistente de Qualidade</h3><div class="resumo">${resumoIA(d)}</div>
+      <div class="chat"><input id="pergunta" placeholder="Pergunte: por onde começo? / pedidos parados / base RJ / retorno / placas..."><button id="btnPerg">Perguntar</button></div>
+      <div class="chips">${["Por onde começo?","Pedidos parados","SLA","Retornos","Extravios","Placas críticas","Torre","SP x RJ","Mono x Multi","Saúde"].map(c => `<button data-q="${c}">${c}</button>`).join("")}</div>
+      <div class="resp" id="resposta" style="color:var(--navy)">Escolha um tema ou escreva uma pergunta.</div></div>
+  </div>
+  <div class="grid g2"><div class="box"><h3>Caminho recomendado para o departamento</h3><div class="sub">Ordem de ataque: urgência e valor em risco. Responsável por área.</div><ol class="acts" id="acts"></ol></div>
+    ${box("tScore","Indicadores de qualidade","Atual × período anterior × referência","tbl")}</div>
+  <div class="grid">${box("tQBase","Bases: São Paulo × Rio de Janeiro","","tbl")}</div>
+  <div class="grid">${box("tQBot","O Boticário: Monomarca × Multimarcas","","tbl")}</div>
+  <div class="note">O assistente é um motor de regras que roda dentro do próprio painel: lê os indicadores do filtro, compara com metas e com o período anterior e monta as ações. Não envia dados para fora. As regras, metas e faixas são provisórias até validação do Enzo; as ações são recomendações para o departamento decidir.</div>`;
+  document.getElementById("acts").innerHTML = d.acoes.length ? d.acoes.map(a => `<li class="p${a.prio}"><span class="tag p${a.prio}">${PRIO[a.prio]}</span><span class="tag">${a.area.join(" + ")}</span><span class="tag">Prazo: ${a.prazo}</span>${a.impacto ? `<span class="tag">Em risco: ${fmtRk(a.impacto)}</span>` : ""}<br>
+    <b class="t">${a.titulo}</b><br><span style="color:var(--muted)">${a.evid}</span><br><b>Ação:</b> ${a.acao}</li>`).join("") : '<div class="empty">Nenhuma ação necessária: indicadores dentro da meta.</div>';
+  const ln = (n, a, b, ref, ok, fm, maior) => [n, fm(a), fm(b), seta(a, b, maior, fm), ref, ok == null ? "—" : dotSt(ok, false) + (ok ? "OK" : "Fora")];
+  const c = h.c;
+  table("tScore", ["Indicador","Atual","Anterior","Tendência","Referência","Status"], [
+    ln("SLA de entrega", k.sla, kp.sla, "meta " + fmtP(p.metaSLA), k.sla == null ? null : k.sla >= p.metaSLA, fmtP, true),
+    ln("Taxa de atraso nas entregas", k.taxaAtraso, kp.taxaAtraso, "≤ " + fmtP(1 - p.metaSLA), k.taxaAtraso == null ? null : k.taxaAtraso <= 1 - p.metaSLA, fmtP, false),
+    ln("Em aberto parados (foto de hoje)", k.pctParado, null, "0%", k.pctParado == null ? null : k.pctParado <= 0.1, fmtP, false),
+    ln("Valor parado (NF)", k.paradosNF, null, "—", null, fmtR, false),
+    ln("Em aberto com atraso (foto de hoje)", k.pctAtrAb, null, "0%", k.pctAtrAb == null ? null : k.pctAtrAb <= 0.1, fmtP, false),
+    ln("Taxa de retorno (Boticário)", k.taxaRet, kp.taxaRet, "≤ " + fmtP(p.limiteTaxaRetorno), k.taxaRet == null ? null : k.taxaRet <= p.limiteTaxaRetorno, fmtP, false),
+    ln("Reentregas", k.reent, kp.reent, "—", null, fmtN, false),
+    ln("Extravios", k.extrav, kp.extrav, "0", k.extrav === 0, fmtN, false),
+    ln("Perdas / NF", k.perdasPct, kp.perdasPct, "0%", k.perdasPct == null ? null : k.perdasPct <= 0.005, fmtP, false),
+    ln("Resolução da torre", k.resol, kp.resol, "≥ 95%", k.resol == null ? null : k.resol >= 0.95, fmtP, true),
+    ln(`Tratativas > ${p.limiteTratativaMin} min`, div(k.atAcima, k.atTrat), div(kp.atAcima, kp.atTrat), "—", null, fmtP, false),
+  ], [1,2]);
+  table("tQBase", compHead, compRows([["São Paulo", { ...f, base:"SP" }], ["Rio de Janeiro", { ...f, base:"RJ" }]]), compNum);
+  table("tQBot", compHead, compRows([["Monomarca", { ...f, cli:MONO }], ["Multimarcas", { ...f, cli:MULTI }]]), compNum);
+  const ask = q => { document.getElementById("resposta").innerHTML = responder(q, d, f); };
+  document.getElementById("btnPerg").onclick = () => ask(val("pergunta"));
+  document.getElementById("pergunta").onkeydown = e => { if (e.key === "Enter") ask(val("pergunta")); };
+  document.querySelectorAll(".chips button").forEach(b => b.onclick = () => { document.getElementById("pergunta").value = b.dataset.q; ask(b.dataset.q); });
+}
+function responder(q, d, f) {
+  const t = (q || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""), { h, k, kp, acoes } = d;
+  const acao = titulo => { const a = acoes.find(x => x.titulo.toLowerCase().includes(titulo)); return a ? `<br><b>Ação recomendada (${a.area.join(" + ")}, ${a.prazo}):</b> ${a.acao}` : ""; };
+  if (!t.trim()) return "Escreva uma pergunta ou escolha um tema.";
+  if (/comec|caminho|priorid|fazer|plano|acao|acoes/.test(t))
+    return acoes.length ? "Ordem recomendada:<br>" + acoes.slice(0, 5).map((a, i) => `${i+1}. <b>${a.titulo}</b> — ${a.area.join(" + ")}, ${a.prazo}${a.impacto ? `, ${fmtRk(a.impacto)} em risco` : ""}`).join("<br>") : "Nenhuma ação pendente no filtro atual.";
+  if (/parad/.test(t)) {
+    const fx = FAIXAS.map(x => `${x}: ${fmtN(sum(k.par.filter(r => r[5] === x), 8))}`).join(" · ");
+    return `<b>${fmtN(k.parados)} pedidos parados</b> (${fmtR(k.paradosNF)} em NF), ${fmtP(k.pctParado)} do em aberto. Por tempo parado: ${fx}. ${fmtN(k.semOcorr)} estão sem ocorrência registrada.` + acao("pedidos parados");
+  }
+  if (/sla|atras|prazo/.test(t)) return `SLA no período: <b>${fmtP(k.sla)}</b> (meta ${fmtP(meta())}), ${fmtN(k.atras)} entregas com atraso somando ${fmtR(k.entAtrasNF)} em NF. Período anterior: ${fmtP(kp.sla)}. Em aberto e já em atraso: ${fmtN(k.atrAb)} pedidos (${fmtR(k.atrAbNF)}).` + acao("sla");
+  if (/retorn|devol|reentreg/.test(t)) return `Taxa de retorno: <b>${fmtP(k.taxaRet)}</b> (limite ${fmtP(D.parametros.limiteTaxaRetorno)}). Retornos em aberto: ${fmtN(k.retAberto)} (${fmtR(k.retAbertoNF)}). Reentregas: ${fmtN(k.reent)}; custo por reentrega: ${k.cu == null ? "não informado pelo Financeiro" : fmtR(k.cu)}.` + acao("retorno") + acao("reentrega");
+  if (/extrav|avaria|sinistr|perda/.test(t)) return `Extravios: <b>${fmtN(k.extrav)}</b> (${fmtR(k.extravNF)}); avarias: ${fmtN(k.avarias)} (${fmtR(k.avariaNF)}); perdas sobre NF: ${fmtP(k.perdasPct)}. Sinistros à parte: ${fmtN(k.sinistros)} (${fmtR(k.sinistroNF)}).` + acao("extravio");
+  if (/placa|motorist|agregad/.test(t)) { const a = acoes.find(x => x.titulo.startsWith("Motoristas")); return a ? a.evid + "<br><b>Ação:</b> " + a.acao : "Nenhuma placa abaixo do nível crítico no período (mínimo de " + D.parametros.minEntregasPlaca + " entregas)."; }
+  if (/torre|atendiment|ticket|connect/.test(t)) return `Torre: ${fmtN(k.atRec)} contatos, resolução ${fmtP(k.resol)}, tempo médio ${(k.tmt ?? 0).toFixed(1).replace(".",",")} min, ${fmtN(k.atFora)} fora do horário.` + acao("torre");
+  if (/\brj\b|rio|\bsp\b|paulo|base/.test(t)) { const s = K({ ...f, par:"", base:"SP" }), r = K({ ...f, par:"", base:"RJ" });
+    return `<b>São Paulo</b>: SLA ${fmtP(s.sla)}, ${fmtN(s.parados)} parados (${fmtR(s.paradosNF)}), retorno ${fmtP(s.taxaRet)}.<br><b>Rio de Janeiro</b>: SLA ${fmtP(r.sla)}, ${fmtN(r.parados)} parados (${fmtR(r.paradosNF)}), retorno ${fmtP(r.taxaRet)}.` + acao("base"); }
+  if (/botic|mono|multi/.test(t)) { const a = K({ ...f, par:"", cli:MONO }), b = K({ ...f, par:"", cli:MULTI });
+    return `<b>Monomarca</b>: SLA ${fmtP(a.sla)}, ${fmtN(a.parados)} parados (${fmtR(a.paradosNF)}), retorno ${fmtP(a.taxaRet)}, extravios ${fmtR(a.extravNF)}.<br><b>Multimarcas</b>: SLA ${fmtP(b.sla)}, ${fmtN(b.parados)} parados (${fmtR(b.paradosNF)}), retorno ${fmtP(b.taxaRet)}, extravios ${fmtR(b.extravNF)}.`; }
+  if (/saude|nota|indice|geral|resumo/.test(t)) return resumoIA(d) + "<br>Notas por indicador: " + h.c.map(c => `${c.n} ${c.s == null ? "—" : Math.round(c.s)}`).join(" · ") + ".";
+  return "Ainda não sei responder isso. Temas que conheço: por onde começar, pedidos parados, SLA/atraso, retornos e reentregas, extravios, placas, torre, SP x RJ, Mono x Multi e saúde da empresa.";
 }
 
 function pgSLA() {
-  const k = K(), f = F(), minB = D.parametros.minEntregasBairro, minP = D.parametros.minEntregasPlaca;
-  const days = [...group(D.slaD.filter(r => (!f.cli || r[1] === f.cli) && r[0].slice(0,7) >= f.de && r[0].slice(0,7) <= f.ate), r => r[0], [2,3]).entries()].sort();
+  const f = F(), k = K(f), minB = D.parametros.minEntregasBairro, minP = D.parametros.minEntregasPlaca;
+  const series = [...group(rows("slaD", f), bk(f), [3,4]).entries()].sort();
   document.getElementById("pg-sla").innerHTML = `
-  <div class="cards">${card(fmtP(k.sla),"SLA")}${card(fmtN(k.eleg),"Entregas elegíveis")}${card(fmtN(k.prazo),"Dentro do prazo")}${card(fmtN(k.atras),"Após a previsão")}${card(fmtP(div(k.atras,k.eleg)),"Taxa de atraso")}${card((div(k.hAtr,k.atras) ?? 0).toFixed(1).replace(".",","),"Atraso médio (h)")}${card(fmtN(k.vencidos),"Em aberto com previsão vencida")}</div>
-  <div class="grid g2">${box("cSlaDia","SLA diário (data prevista)")}${box("tSlaCli","Ranking de clientes (menor SLA primeiro)","","tbl")}</div>
-  <div class="grid g3">${box("tCid","SLA por cidade","","tbl")}${box("tPla","SLA por placa",`mínimo de ${minP} entregas`,"tbl")}${box("tBai","Cruzamento bairro × placa",`mínimo de ${minB} entregas no par bairro/placa`,"tbl")}</div>
-  <div class="grid">${box("tVenc","Pedidos sem entrega com previsão vencida (maior atraso primeiro)","Top 300 da base · ignora o filtro de mês","tbl")}</div>
-  <div class="note">Considera só o 1º CT-e de cada Cliente+NF. Placas existem apenas onde o ESL traz o N° Referência (GIMBA e KALUNGA). Bairro conforme o cadastro do ESL ("Sem Bairro" quando vazio).</div>`;
-  chart("cSlaDia", { type:"line", data:{ labels: days.map(d => d[0].slice(8,10)+"/"+d[0].slice(5,7)), datasets:[{ label:"SLA", data: days.map(d => div(d[1][1], d[1][0])), borderColor:C.navy, pointRadius:0, borderWidth:2, tension:.2 },
-    { label:"Meta", data: days.map(() => meta()), borderColor:C.gold, borderDash:[6,4], pointRadius:0 }] }, options:{ scales:{ y: pctAxis } } });
-  const cli = [...group(rows("slaM"), r => r[1], [3,4,5]).entries()].map(([c,a]) => [c,a[0],a[2],div(a[1],a[0])]).sort((a,b) => a[3]-b[3]);
-  table("tSlaCli", ["Cliente","Elegíveis","Atrasadas","SLA","Gap x meta"], cli.map(r => [esc(r[0]), fmtN(r[1]), fmtN(r[2]), `<span class="dot" style="background:${corSLA(r[3])}"></span>${fmtP(r[3])}`, ((r[3]-meta())*100).toFixed(1).replace(".",",")+" p.p."]), [1,2,3,4]);
-  const cid = [...group(rows("cidM"), r => r[2]+" · "+r[3], [4,5]).entries()].sort((a,b) => b[1][1]-a[1][1]).slice(0,200);
+  <div class="cards">${card(fmtP(k.sla),"SLA")}${card(fmtN(k.eleg),"Entregas elegíveis")}${card(fmtN(k.prazo),"Dentro do prazo")}${card(fmtN(k.atras),"Após a previsão")}${card(fmtP(k.taxaAtraso),"Taxa de atraso")}${card((div(k.hAtr,k.atras) ?? 0).toFixed(1).replace(".",","),"Atraso médio (h)")}${card(fmtR(k.entAtrasNF),"Valor entregue com atraso")}${card(fmtN(k.atrAb),"Em aberto com previsão vencida", fmtR(k.atrAbNF))}</div>
+  <div class="grid g2">${box("cSlaDia", "SLA " + (f.gran === "mes" ? "mês a mês" : "dia a dia") + " (data prevista)")}${box("tSlaCli","Ranking de clientes (menor SLA primeiro)","","tbl")}</div>
+  <div class="grid g3">${box("tCid","SLA por cidade","","tbl")}${box("tPla","SLA por placa",`mínimo de ${minP} entregas`,"tbl")}${box("tBai","Cruzamento bairro × placa",`mínimo de ${minB} entregas no par · agregado por mês`,"tbl")}</div>
+  <div class="grid">${box("tVenc","Pedidos sem entrega com previsão vencida (maior atraso primeiro)","Top 400 da base · segue cliente, base e filtro de parados; ignora o período","tbl")}</div>
+  <div class="note">Considera só o 1º CT-e de cada Cliente+NF. Placas existem apenas onde o ESL traz o N° Referência (GIMBA e KALUNGA). Bairro conforme o cadastro do ESL ("Sem Bairro" quando vazio). Base = UF de destino (SP, RJ ou outras).</div>`;
+  chart("cSlaDia", { type:"line", data:{ labels: series.map(d => lbl(f)(d[0])), datasets:[{ label:"SLA", data: series.map(d => div(d[1][1], d[1][0])), borderColor:C.navy, pointRadius: f.gran === "mes" ? 3 : 1, borderWidth:2, tension:.2 },
+    { label:"Meta", data: series.map(() => meta()), borderColor:C.gold, borderDash:[6,4], pointRadius:0 }] }, options:{ scales:{ y: pctAxis } } });
+  const cli = [...group(rows("slaD", f), r => r[1], [3,4,5,7]).entries()].map(([c,a]) => [c,a[0],a[2],div(a[1],a[0]),a[3]]).sort((a,b) => a[3]-b[3]);
+  table("tSlaCli", ["Cliente","Elegíveis","Atrasadas","SLA","Gap x meta","NF atrasada"], cli.map(r => [esc(r[0]), fmtN(r[1]), fmtN(r[2]), `<span class="dot" style="background:${corSLA(r[3])}"></span>${fmtP(r[3])}`, pp(r[3]-meta()), fmtR(r[4])]), [1,2,3,4,5]);
+  const cid = [...group(rows("cidD", f), r => r[3], [4,5]).entries()].sort((a,b) => b[1][1]-a[1][1]).slice(0,200);
   table("tCid", ["UF · cidade","Elegíveis","Atrasadas","SLA"], cid.map(([c,a]) => [esc(c), fmtN(a[0]), fmtN(a[1]), fmtP(1 - div(a[1],a[0]))]), [1,2,3]);
-  const pla = [...group(rows("plaM"), r => r[2], [3,4]).entries()].filter(([,a]) => a[0] >= minP).map(([p,a]) => [p,a[0],div(a[1],a[0])]).sort((a,b) => a[2]-b[2]);
+  const pla = [...group(rows("plaD", f), r => r[3], [4,5]).entries()].filter(([,a]) => a[0] >= minP).map(([p,a]) => [p,a[0],div(a[1],a[0])]).sort((a,b) => a[2]-b[2]);
   table("tPla", ["Placa","Entregas","SLA","Nível"], pla.map(r => [r[0], fmtN(r[1]), fmtP(r[2]), nivel(r[2])]), [1,2]);
-  const bai = [...group(rows("plaBai"), r => r[3]+"\u001f"+r[2], [4,5]).entries()].filter(([,a]) => a[0] >= minB).map(([k,a]) => [...k.split("\u001f"), a[0], div(a[1],a[0])]).sort((a,b) => b[2]-a[2]).slice(0,300);
+  const bai = [...group(rows("plaBai", f), r => r[4]+"\u001f"+r[3], [5,6]).entries()].filter(([,a]) => a[0] >= minB).map(([k,a]) => [...k.split("\u001f"), a[0], div(a[1],a[0])]).sort((a,b) => b[2]-a[2]).slice(0,300);
   table("tBai", ["Bairro","Placa","Entregas","SLA"], bai.map(r => [esc(r[0]), r[1], fmtN(r[2]), `<span class="dot" style="background:${corSLA(r[3])}"></span>${fmtP(r[3])}`]), [2,3]);
-  const v = D.vencidos.filter(r => !f.cli || r[0] === f.cli);
-  table("tVenc", ["Cliente","Documento","NF","Cidade","UF","Placa","Previsão","Dias vencido","Situação"], v.map(r => [esc(r[0]), esc(r[1]), esc(r[2]), esc(r[3]), esc(r[4]), esc(r[5]), r[6].split("-").reverse().join("/"), fmtN(r[7]), esc(r[8])]), [7]);
+  table("tVenc", ["Cliente","Base","Documento","NF","Cidade","UF","Placa","Previsão","Dias vencido","Dias parado","Situação","Valor NF"], lista("vencidos", f).map(r => [esc(r[0]), esc(r[1]), esc(r[2]), esc(r[3]), esc(r[4]), esc(r[5]), esc(r[6]), fmtDl(r[7]), fmtN(r[8]), fmtN(r[9]), esc(r[10]), fmtR(r[12])]), [8,9,11]);
 }
 function nivel(s) { if (s == null) return "—"; return s >= .97 ? "Excelente" : s >= .93 ? "Bom" : s >= .88 ? "Regular" : "Crítico"; }
 
 function pgMot() {
-  const minP = D.parametros.minEntregasPlaca;
-  const pl = [...group(rows("plaM"), r => r[2], [3,4,5]).entries()].map(([p,a]) => ({ p, e:a[0], ok:a[1], at:a[2], s:div(a[1],a[0]) }));
+  const f = F(), minP = D.parametros.minEntregasPlaca;
+  const pl = [...group(rows("plaD", f), r => r[3], [4,5,6]).entries()].map(([p,a]) => ({ p, e:a[0], ok:a[1], at:a[2], s:div(a[1],a[0]) }));
   const av = pl.filter(x => x.e >= minP), sorted = av.map(x => x.s).sort((a,b) => a-b);
   const med = sorted.length ? (sorted.length % 2 ? sorted[(sorted.length-1)/2] : (sorted[sorted.length/2-1] + sorted[sorted.length/2]) / 2) : null;
-  const ac = group(rowsAt("atPlaca"), r => r[1], [2]);
+  const ac = group(atRows("atPlaca", f), r => r[2], [3]);
   const niv = { Excelente:0, Bom:0, Regular:0, "Crítico":0 }; av.forEach(x => niv[nivel(x.s)]++);
   document.getElementById("pg-mot").innerHTML = `
-  <div class="cards">${card(fmtN(av.length),"Placas avaliadas")}${card(fmtN(sum(av.map(x => [x.e]),0)),"Entregas avaliadas")}${card(fmtP(med),"Índice mediano")}${card(fmtN(niv["Crítico"]),"Placas críticas")}${card(fmtN([...ac.values()].reduce((s,a) => s+a[0],0)),"Acionamentos na torre com placa")}</div>
+  <div class="cards">${card(fmtN(av.length),"Placas avaliadas")}${card(fmtN(av.reduce((s,x) => s + x.e, 0)),"Entregas avaliadas")}${card(fmtP(med),"Índice mediano")}${card(fmtN(niv["Crítico"]),"Placas críticas")}${card(fmtN([...ac.values()].reduce((s,a) => s+a[0],0)),"Acionamentos na torre com placa")}</div>
   <div class="grid g2">${box("cNiv","Distribuição por nível de desempenho")}${box("tCrit","Placas críticas (abaixo do nível Regular)","","tbl")}</div>
   <div class="grid g2">${box("tBest","Melhores placas","","tbl")}${box("tAc","Placas com mais acionamentos na torre","","tbl")}</div>
-  <div class="note">Motoristas identificados apenas pela placa (sem nome). Índice = % de entregas no prazo da placa, com mínimo de ${minP} entregas no período. Níveis provisórios: Excelente ≥ 97%, Bom ≥ 93%, Regular ≥ 88%. Acionamentos = tickets da torre com placa escrita no contato.</div>`;
+  <div class="note">Motoristas identificados apenas pela placa (sem nome). Índice = % de entregas no prazo da placa, com mínimo de ${minP} entregas no período. Níveis provisórios: Excelente ≥ 97%, Bom ≥ 93%, Regular ≥ 88%. Acionamentos = tickets da torre com placa escrita no contato (filtro de base pela praça do atendimento).</div>`;
   chart("cNiv", { type:"bar", data:{ labels:Object.keys(niv), datasets:[{ label:"Placas", data:Object.values(niv), backgroundColor:[C.green,C.blue,C.gold,C.red] }] }, options:{ plugins:{ legend:{ display:false } } } });
   const line = x => [x.p, fmtN(x.e), fmtN(x.at), fmtP(x.s), fmtN(ac.get(x.p)?.[0] || 0)];
   table("tCrit", ["Placa","Entregas","Atrasadas","Índice","Acionamentos"], av.filter(x => nivel(x.s) === "Crítico").sort((a,b) => a.s-b.s).map(line), [1,2,3,4]);
@@ -232,51 +529,64 @@ function pgMot() {
 }
 
 function pgPar() {
-  const k = K(), ab = k.abertos, par = ab.filter(r => r[3] === "1");
+  const f = F(), fp = f.par ? f : { ...f, par:"S" }, k = K(fp), par = k.ab.filter(r => r[4] === "1");
+  const fx = group(par, r => r[5], [8,10]);
   document.getElementById("pg-par").innerHTML = `
-  <div class="cards">${card(fmtN(k.parados),"Pedidos parados")}${card(fmtN(sum(par.filter(r => r[2].startsWith("4")),6)),"Parados acima do prazo do cliente final")}${card(fmtN(sum(par.filter(r => r[2].startsWith("3")),6)),"Parados com 2+ dias de atraso")}${card(fmtN(sum(par.filter(r => r[4] === "Sem ocorrência registrada"),6)),"Parados sem ocorrência")}${card(fmtN(k.emAberto),"Total em aberto")}</div>
-  <div class="grid g3">${box("cParCli","Parados por cliente")}${box("cParFar","Farol de atraso dos parados")}${box("cParSit","Parados por situação")}</div>
-  <div class="grid">${box("tParMot","Parados por motivo (última ocorrência)","","tbl")}</div>
-  <div class="note">Parado = pedido em aberto sem movimentação há mais de ${D.parametros.limiteDiasParado} dia(s). Última movimentação = status do portal Boticário ou data do frete (demais clientes). Considera pedidos com previsão até o mês final do filtro.</div>`;
-  const bar = (id, m) => { const e = [...m.entries()].sort((a,b) => b[1][0]-a[1][0]).slice(0,15); chart(id, { type:"bar", data:{ labels:e.map(x => x[0]), datasets:[{ label:"Pedidos", data:e.map(x => x[1][0]), backgroundColor:C.navy }] }, options:{ indexAxis:"y", plugins:{ legend:{ display:false } } } }); };
-  bar("cParCli", group(par, r => r[1], [6])); bar("cParSit", group(par, r => r[5], [6]));
-  const far = group(par, r => r[2].split("|")[0], [6]), fk = [1,2,3,4,5].filter(i => far.get(String(i)));
-  chart("cParFar", { type:"doughnut", data:{ labels: fk.map(i => FAROL[i][0]), datasets:[{ data: fk.map(i => far.get(String(i))[0]), backgroundColor: fk.map(i => FAROL[i][1]) }] } });
-  table("tParMot", ["Motivo","Pedidos parados","Dias médios vencido"], [...group(par, r => r[4], [6,7]).entries()].sort((a,b) => b[1][0]-a[1][0]).map(([m,a]) => [esc(m), fmtN(a[0]), (div(a[1],a[0]) ?? 0).toFixed(1).replace(".",",")]), [1,2]);
+  <div class="cards">${card(fmtN(k.parados),"Pedidos parados", fmtR(k.paradosNF) + " em NF", "red")}${card(fmtN(k.p15),"Parados há mais de 15 dias", fmtR(k.p15NF))}
+    ${card(fmtN(sum(par.filter(r => farolN(r) === 4),8)),"Parados acima do prazo do cliente final", fmtR(sum(par.filter(r => farolN(r) === 4),10)))}${card(fmtN(sum(par.filter(r => farolN(r) === 3),8)),"Parados com 2+ dias de atraso")}
+    ${card(fmtN(k.semOcorr),"Parados sem ocorrência", fmtP(div(k.semOcorr, k.parados)))}${card(fmtN(K({ ...f, par:"" }).emAberto),"Total em aberto")}</div>
+  <div class="grid g3">${box("cParFx","Parados por tempo sem movimentação","quantidade e valor de NF")}${box("cParCli","Parados por cliente")}${box("cParFar","Farol de atraso dos parados")}</div>
+  <div class="grid g2">${box("tParMot","Parados por motivo (última ocorrência)","","tbl")}${box("tParBase","Parados por base e situação","","tbl")}</div>
+  <div class="grid">${box("tParLista","Lista de pedidos parados (mais antigos primeiro)","Top 400 da base · segue cliente, base e filtro de parados","tbl")}</div>
+  <div class="note">Esta aba mostra só pedidos parados; use o filtro "Pedidos em aberto" no topo para escolher a faixa (1 a 3, 4 a 7, 8 a 15 ou mais de 15 dias). Parado = pedido em aberto sem movimentação há mais de ${D.parametros.limiteDiasParado} dia(s). Última movimentação = status do portal Boticário ou data do frete (demais clientes). Considera pedidos com previsão até a data final do filtro.</div>`;
+  const fk = FAIXAS.filter(x => fx.get(x));
+  chart("cParFx", { type:"bar", data:{ labels: fk, datasets:[{ label:"Pedidos", data: fk.map(x => fx.get(x)[0]), backgroundColor:C.navy, yAxisID:"y" }, { label:"Valor NF (R$)", data: fk.map(x => fx.get(x)[1]), backgroundColor:C.gold, yAxisID:"y1" }] },
+    options:{ scales:{ y:{ position:"left" }, y1:{ position:"right", grid:{ display:false }, ticks:{ callback: v => fmtRk(v) } } } } });
+  const ec = [...group(par, r => r[1], [8]).entries()].sort((a,b) => b[1][0]-a[1][0]).slice(0,15);
+  chart("cParCli", { type:"bar", data:{ labels:ec.map(x => x[0]), datasets:[{ label:"Pedidos", data:ec.map(x => x[1][0]), backgroundColor:C.navy }] }, options:{ indexAxis:"y", plugins:{ legend:{ display:false } } } });
+  const far = group(par, r => r[3].split("|")[0], [8]), fkk = [1,2,3,4,5].filter(i => far.get(String(i)));
+  chart("cParFar", { type:"doughnut", data:{ labels: fkk.map(i => FAROL[i][0]), datasets:[{ data: fkk.map(i => far.get(String(i))[0]), backgroundColor: fkk.map(i => FAROL[i][1]) }] } });
+  table("tParMot", ["Motivo","Pedidos parados","Valor NF","Dias médios parado"], [...group(par, r => r[6], [8,10,11]).entries()].sort((a,b) => b[1][0]-a[1][0]).map(([m,a]) => [esc(m), fmtN(a[0]), fmtR(a[1]), (div(a[2],a[0]) ?? 0).toFixed(1).replace(".",",")]), [1,2,3]);
+  table("tParBase", ["Base","Situação","Pedidos","Valor NF"], [...group(par, r => r[2] + "\u001f" + r[7], [8,10]).entries()].sort((a,b) => b[1][0]-a[1][0]).map(([kk,a]) => { const [b,s] = kk.split("\u001f"); return [BASES[b] || b, esc(s), fmtN(a[0]), fmtR(a[1])]; }), [2,3]);
+  table("tParLista", ["Cliente","Base","Documento","NF","Cidade","UF","Placa","Previsão","Dias parado","Dias vencido","Situação","Último motivo","Valor NF"], lista("parados", fp).map(r => [esc(r[0]), esc(r[1]), esc(r[2]), esc(r[3]), esc(r[4]), esc(r[5]), esc(r[6]), fmtDl(r[7]), fmtN(r[9]), fmtN(r[8]), esc(r[10]), esc(r[11]), fmtR(r[12])]), [8,9,12]);
 }
 
 function pgRet() {
-  const k = K(), bot = rows("botM");
+  const f = F(), k = K(f), bot = k.bot;
   document.getElementById("pg-ret").innerHTML = `
-  <div class="cards">${card(fmtN(k.retAberto),"Retornos em aberto")}${card(fmtN(k.devol),"Devolvidos")}${card(fmtP(div(k.comRet,k.pedBot)),"Taxa de retorno")}${card(fmtN(k.reent),"Reentregas")}${card(fmtN(k.extrav),"Extravios")}${card(fmtR(k.extravNF),"Custo de extravios (NF)")}${card(fmtN(k.acar),"Acareações")}${card(fmtN(k.sinistros),"Sinistros (à parte)")}</div>
-  <div class="grid g2">${box("cRetMes","Retornos, reentregas e extravios por mês")}${box("tRetMot","Retornos em aberto e devolvidos por motivo","","tbl")}</div>
+  <div class="cards">${card(fmtN(k.retAberto),"Retornos em aberto", fmtR(k.retAbertoNF))}${card(fmtN(k.devol),"Devolvidos")}${card(fmtP(k.taxaRet),"Taxa de retorno")}${card(fmtN(k.reent),"Reentregas", k.cu == null ? "custo por reentrega não informado" : fmtR(k.cu) + " cada · " + fmtR(k.reentCusto))}${card(fmtN(k.extrav),"Extravios")}${card(fmtR(k.extravNF),"Custo de extravios (NF)")}${card(fmtN(k.acar),"Acareações")}${card(fmtN(k.sinistros),"Sinistros (à parte)")}</div>
+  <div class="grid g2">${box("cRetMes", "Retornos, reentregas e extravios " + (f.gran === "mes" ? "por mês" : "por dia"))}${box("tRetMot","Retornos em aberto e devolvidos por motivo","","tbl")}</div>
   <div class="grid g2">${box("cExtCausa","Extravios por causa")}${box("tAcar","Acareações por situação","","tbl")}</div>
-  <div class="note">Fonte: portal Boticário (status atual de cada pedido, mês do último status). GIMBA/KALUNGA não têm status de retorno nas bases. Sinistro (roubo) e avaria ficam fora do custo de extravio.</div>`;
-  const ms = [...group(bot, r => r[0], [10,9]).entries()].sort(), ex = group(bot.filter(r => r[2]==="Extravio"), r => r[0], [6]);
-  chart("cRetMes", { type:"bar", data:{ labels: ms.map(m => fmtM(m[0])), datasets:[{ label:"Com retorno", data: ms.map(m => m[1][0]), backgroundColor:C.navy }, { label:"Reentregas", data: ms.map(m => m[1][1]), backgroundColor:C.gold }, { label:"Extravios", data: ms.map(m => ex.get(m[0])?.[0] || 0), backgroundColor:C.red }] } });
-  table("tRetMot", ["Motivo","Em aberto","Devolvidos","Valor NF em aberto"], [...group(bot.filter(r => r[3]), r => r[3], []).keys()].map(m => { const s = bot.filter(r => r[3] === m); const a = s.filter(r => r[2]==="Retorno em aberto"); return [m, sum(a,6), sum(s.filter(r => r[2]==="Devolvido"),6), sum(a,7)]; }).sort((a,b) => b[1]-a[1] || b[2]-a[2]).map(r => [esc(r[0]), fmtN(r[1]), fmtN(r[2]), fmtR(r[3])]), [1,2,3]);
-  const ca = [...group(bot.filter(r => r[2]==="Extravio"), r => r[4] || "Outros", [6,7]).entries()].sort((a,b) => b[1][0]-a[1][0]);
+  <div class="grid">${box("tRetBot","Monomarca × Multimarcas","","tbl")}</div>
+  <div class="note">Fonte: portal Boticário (status atual de cada pedido, dia do último status). GIMBA/KALUNGA não têm status de retorno nas bases. Sinistro (roubo) e avaria ficam fora do custo de extravio. Reentrega = entrega a partir da segunda tentativa, sem receita nova.</div>`;
+  const ms = [...group(bot, bk(f), [11,10]).entries()].sort(), ex = group(bot.filter(r => r[3]==="Extravio"), bk(f), [7]);
+  chart("cRetMes", { type:"bar", data:{ labels: ms.map(m => lbl(f)(m[0])), datasets:[{ label:"Com retorno", data: ms.map(m => m[1][0]), backgroundColor:C.navy }, { label:"Reentregas", data: ms.map(m => m[1][1]), backgroundColor:C.gold }, { label:"Extravios", data: ms.map(m => ex.get(m[0])?.[0] || 0), backgroundColor:C.red }] } });
+  table("tRetMot", ["Motivo","Em aberto","Devolvidos","Valor NF em aberto"], [...new Set(bot.filter(r => r[4]).map(r => r[4]))].map(m => { const s = bot.filter(r => r[4] === m), a = s.filter(r => r[3]==="Retorno em aberto"); return [m, sum(a,7), sum(s.filter(r => r[3]==="Devolvido"),7), sum(a,8)]; }).sort((a,b) => b[1]-a[1] || b[2]-a[2]).map(r => [esc(r[0]), fmtN(r[1]), fmtN(r[2]), fmtR(r[3])]), [1,2,3]);
+  const ca = [...group(bot.filter(r => r[3]==="Extravio"), r => r[5] || "Outros", [7,8]).entries()].sort((a,b) => b[1][0]-a[1][0]);
   chart("cExtCausa", { type:"bar", data:{ labels: ca.map(x => x[0]), datasets:[{ label:"Extravios", data: ca.map(x => x[1][0]), backgroundColor:C.navy }] }, options:{ indexAxis:"y", plugins:{ legend:{ display:false } } } });
-  table("tAcar", ["Situação","Acareações","Valor NF"], [...group(bot.filter(r => r[5]), r => r[5], [6,7]).entries()].map(([s,a]) => [esc(s), fmtN(a[0]), fmtR(a[1])]), [1,2]);
+  table("tAcar", ["Situação","Acareações","Valor NF"], [...group(bot.filter(r => r[6]), r => r[6], [7,8]).entries()].map(([s,a]) => [esc(s), fmtN(a[0]), fmtR(a[1])]), [1,2]);
+  table("tRetBot", ["","Pedidos (status no período)","Taxa de retorno","Retornos em aberto","Devolvidos","Reentregas","Extravios","Extravios (NF)","Receita de frete"], [["Monomarca", MONO], ["Multimarcas", MULTI]].map(([n, c]) => { const x = K({ ...f, cli:c });
+    return [n, fmtN(x.pedBot), fmtP(x.taxaRet), fmtN(x.retAberto), fmtN(x.devol), fmtN(x.reent), fmtN(x.extrav), fmtR(x.extravNF), fmtR(x.receitaFrete)]; }), [1,2,3,4,5,6,7,8]);
 }
 
 function pgTor() {
-  const at = rowsAt("atM"), t = i => sum(at, i);
+  const f = F(), at = atRows("atD", f), t = i => sum(at, i);
   document.getElementById("pg-tor").innerHTML = `
   <div class="cards">${card(fmtN(t(2)),"Ocorrências recebidas")}${card(fmtN(t(3)),"Tratadas")}${card(fmtP(div(t(3),t(2))),"% resolução")}${card(fmtN(t(4)),"Fora do horário")}${card(fmtN(t(5)),"Sem atendimento humano")}${card((div(t(7),t(8)) ?? 0).toFixed(1).replace(".",","),"Tempo médio de tratativa (min)")}${card(fmtP(div(t(6),t(3))),`Tratativas > ${D.parametros.limiteTratativaMin} min`)}</div>
-  <div class="grid g2">${box("cTorMes","Recebidas x tratadas por mês")}${box("cTorHora","Recebidas hora a hora")}</div>
-  <div class="grid">${box("tTorPraca","Por praça (SP x RJ x Dedicado)","","tbl")}</div>
-  <div class="note">Fonte: relatório de atendimento do ConnectOmni (tickets encerrados). Filtro de cliente não se aplica à torre. Sem nomes de atendentes ou contatos no painel público.</div>`;
-  const ms = [...group(at, r => r[0], [2,3]).entries()].sort();
-  chart("cTorMes", { type:"bar", data:{ labels: ms.map(m => fmtM(m[0])), datasets:[{ label:"Recebidas", data: ms.map(m => m[1][0]), backgroundColor:C.navy }, { label:"Tratadas", data: ms.map(m => m[1][1]), backgroundColor:C.gold }] } });
-  const h = group(rowsAt("atH"), r => +r[1], [2]), hs = [...Array(24).keys()];
+  <div class="grid g2">${box("cTorMes", "Recebidas x tratadas " + (f.gran === "mes" ? "por mês" : "por dia"))}${box("cTorHora","Recebidas hora a hora")}</div>
+  <div class="grid">${box("tTorPraca","Por praça (SP x RJ x demais departamentos)","","tbl")}</div>
+  <div class="note">Fonte: ConnectOmni (tickets). Filtro de cliente não se aplica à torre; o filtro de base usa a praça do atendimento (SP = Call Center São Paulo, RJ = Atendimento RJ). Sem nomes de atendentes ou contatos no painel.</div>`;
+  const ms = [...group(at, bk(f), [2,3]).entries()].sort();
+  chart("cTorMes", { type:"bar", data:{ labels: ms.map(m => lbl(f)(m[0])), datasets:[{ label:"Recebidas", data: ms.map(m => m[1][0]), backgroundColor:C.navy }, { label:"Tratadas", data: ms.map(m => m[1][1]), backgroundColor:C.gold }] } });
+  const h = group(atRows("atH", f), r => +r[2], [3]), hs = [...Array(24).keys()];
   chart("cTorHora", { type:"bar", data:{ labels: hs.map(x => x + "h"), datasets:[{ label:"Recebidas", data: hs.map(x => h.get(x)?.[0] || 0), backgroundColor:C.navy }] }, options:{ plugins:{ legend:{ display:false } } } });
   table("tTorPraca", ["Praça","Recebidas","Tratadas","% resolução","Fora do horário","Sem humano","> limite","Tempo médio (min)"], [...group(at, r => r[1], [2,3,4,5,6,7,8]).entries()].sort((a,b) => b[1][0]-a[1][0]).map(([p,a]) => [esc(p), fmtN(a[0]), fmtN(a[1]), fmtP(div(a[1],a[0])), fmtN(a[2]), fmtN(a[3]), fmtN(a[4]), (div(a[5],a[6]) ?? 0).toFixed(1).replace(".",",")]), [1,2,3,4,5,6,7]);
 }
 
-const RENDER = { ceo:pgCEO, sla:pgSLA, mot:pgMot, par:pgPar, ret:pgRet, tor:pgTor };
+const RENDER = { ceo:pgCEO, qua:pgQua, sla:pgSLA, mot:pgMot, par:pgPar, ret:pgRet, tor:pgTor };
 function render() {
   Object.values(charts).forEach(c => c.destroy()); charts = {};
+  const f = F(); document.getElementById("per").textContent = `${fmtDl(f.de)} a ${fmtDl(f.ate)} · ${nDias(f.de, f.ate)} dia(s)`;
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "pg-" + page));
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.p === page));
   RENDER[page]();
@@ -284,9 +594,14 @@ function render() {
 document.getElementById("nav").innerHTML = PAGES.map(([id, n]) => `<button data-p="${id}">${n}</button>`).join("");
 document.getElementById("main").innerHTML = PAGES.map(([id]) => `<section class="page" id="pg-${id}"></section>`).join("");
 document.getElementById("nav").addEventListener("click", e => { if (e.target.dataset.p) { page = e.target.dataset.p; location.hash = page; render(); } });
-["fCli","fDe","fAte"].forEach(id => document.getElementById(id).addEventListener("change", render));
+["fCli","fBase","fGran","fPar"].forEach(id => document.getElementById(id).addEventListener("change", render));
+document.getElementById("fAtalho").addEventListener("change", () => { atalho(); render(); });
+["fDe","fAte"].forEach(id => document.getElementById(id).addEventListener("change", () => {
+  document.getElementById("fAtalho").value = "custom";
+  if (val("fDe") > val("fAte")) document.getElementById(id === "fDe" ? "fAte" : "fDe").value = val(id);
+  render(); }));
 if (location.hash && RENDER[location.hash.slice(1)]) page = location.hash.slice(1);
-load(); setInterval(load, 10 * 60 * 1000);
+load(); if (!window.DADOS_EMBUTIDOS) setInterval(load, 10 * 60 * 1000);
 </script>
 </body>
 </html>

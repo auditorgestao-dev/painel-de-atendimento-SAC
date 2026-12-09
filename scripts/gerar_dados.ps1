@@ -26,7 +26,7 @@ $fontes = @((Fonte "ESL" "exporta$([char]0xE7)$([char]0xE3)o manual" $fESL.LastW
 
 # Atendimento (torre de controle)
 $tmpAt = Join-Path $env:TEMP ("atend_" + [guid]::NewGuid().ToString() + ".txt")
-$keyFile = Join-Path $env:LOCALAPPDATA "EntregaJa\connectomni.key"
+$keyFile = Join-Path $env:USERPROFILE "EntregaJa\connectomni.key"
 if (Test-Path $keyFile) {
   & "$PSScriptRoot\coletar_connectomni.ps1" -Saida $tmpAt
   $fontes += (Fonte "ConnectOmni" "API" (Get-Date))

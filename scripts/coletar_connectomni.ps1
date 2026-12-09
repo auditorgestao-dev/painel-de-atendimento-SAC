@@ -1,7 +1,7 @@
 ﻿# Coleta os tickets do ConnectOmni pela API de relatórios (GET /api/reports/atendimento) e grava
 # um arquivo texto Unicode (tabulação) no mesmo layout do relatório xlsx, para o Etl.cs.
 # Guarda um cache local incremental SEM dados pessoais (só placa extraída do contato, sem nome nem telefone).
-# A chave de API (cok_...) fica criptografada para o usuário do Windows (DPAPI) em %LOCALAPPDATA%\EntregaJa\connectomni.key.
+# A chave de API (cok_...) fica criptografada para o usuário do Windows (DPAPI) em %USERPROFILE%\EntregaJa\connectomni.key.
 param(
   [string]$BaseUrl = "https://entregaja.connectomni.com.br/api",
   [string]$Saida,
@@ -9,7 +9,7 @@ param(
   [int]$DiasReconsulta = 2
 )
 $ErrorActionPreference = "Stop"
-$dir = Join-Path $env:LOCALAPPDATA "EntregaJa"; New-Item -ItemType Directory -Force $dir | Out-Null
+$dir = Join-Path $env:USERPROFILE "EntregaJa"; New-Item -ItemType Directory -Force $dir | Out-Null
 $keyFile = Join-Path $dir "connectomni.key"; $cacheFile = Join-Path $dir "atendimentos_cache.json"
 if (-not (Test-Path $keyFile)) { throw "Chave do ConnectOmni não configurada ($keyFile)." }
 $sec = Get-Content $keyFile | ConvertTo-SecureString
